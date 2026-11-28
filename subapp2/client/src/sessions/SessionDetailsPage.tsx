@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'react-router-dom'
-import { Alert, Button, Spinner } from 'react-bootstrap'
+import { Button } from 'react-bootstrap'
 import * as SessionService from '../services/sessionService'
 import type { SessionDetails } from '../types/session'
+import { LoadingSpinner } from '../components/LoadingSpinner'
+import { ErrorAlert } from '../components/ErrorAlert'
+import { EmptyState } from '../components/EmptyState'
 import BackLink from '../components/BackLink'
 import SessionGroupsTable from './SessionGroupsTable'
 import JoinCodeModal from '../components/JoinCodeModal'
@@ -15,7 +18,7 @@ export default function SessionDetailsPage() {
     const sessionId = Number(id)
     const [showCode, setShowCode] = useState<boolean>(false)
 
-    const { data: session, isLoading, error } = useQuery<SessionDetails, Error>({
+    const { data: session, isLoading, error, refetch } = useQuery<SessionDetails, Error>({
         queryKey: ['sessions', sessionId],
         queryFn: () => SessionService.getSession(sessionId),
         enabled: !!id,
@@ -25,12 +28,8 @@ export default function SessionDetailsPage() {
         <div className="row justify-content-center py-4">
             <div className="col-lg-8 col-xl-6">
                 <BackLink />
-                {isLoading && (
-                    <Spinner animation="border" role="status">
-                        <span className="visually-hidden">Loading session...</span>
-                    </Spinner>
-                )}
-                {error && <Alert variant="danger">{error.message}</Alert>}
+                {isLoading && <LoadingSpinner text="Loading session..." />}
+                {error && <ErrorAlert error={error} onRetry={refetch} />}
 
                 {session && (
                     <>
@@ -41,7 +40,7 @@ export default function SessionDetailsPage() {
                             </div>
                         </header>
 
-                        {/* Session information as a definition list, like Session/Details in Subapp 1 */}
+                        {/* Session information as a definition list */}
                         <dl className="row g-0 mb-4 detail-list">
                             <dt className="col-5 col-sm-4 eyebrow">Join code</dt>
                             <dd className="col-7 col-sm-8">
@@ -50,14 +49,13 @@ export default function SessionDetailsPage() {
                                     {/* Opens the join code in full screen */}
                                     <Button variant="outline-secondary" onClick={() => setShowCode(true)}
                                         aria-label="Show join code in full screen" title="Show join code">
-                                            <i className="bi bi-fullscreen" aria-hidden="true"></i>
+                                        <i className="bi bi-fullscreen" aria-hidden="true"></i>
                                     </Button>
                                 </div>
                             </dd>
 
                             <dt className="col-5 col-sm-4 eyebrow">Groups</dt>
                             <dd className="col-7 col-sm-8">
-                                {/* Same rule as Subapp 1: show "x / y" only if the session has a max */}
                                 {session.maxGroups > 0
                                     ? `${session.groups.length} / ${session.maxGroups}`
                                     : session.groups.length}
@@ -67,11 +65,11 @@ export default function SessionDetailsPage() {
                             <dd className="col-7 col-sm-8">{session.randomAssignment ? 'Yes' : 'No'}</dd>
                         </dl>
 
-                        {/* Groups with members dropdown, like Session/Details in Subapp 1 */}
+                        {/* Groups with members dropdown */}
                         {session.groups.length === 0
-                            ? <p>No groups have been created in this session yet.</p>
+                            ? <EmptyState message="No groups have been created in this session yet." />
                             : <SessionGroupsTable groups={session.groups} />}
-                        
+
                         <JoinCodeModal show={showCode}
                             onHide={() => setShowCode(false)}
                             sessionName={session.name}

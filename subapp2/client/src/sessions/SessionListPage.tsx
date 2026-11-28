@@ -2,7 +2,10 @@ import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import * as SessionService from '../services/sessionService'
 import type { Session } from '../types/session'
-import { Alert, Button, ButtonGroup, Spinner } from 'react-bootstrap'
+import { Button, ButtonGroup } from 'react-bootstrap'
+import { LoadingSpinner } from '../components/LoadingSpinner'
+import { ErrorAlert } from '../components/ErrorAlert'
+import { EmptyState } from '../components/EmptyState'
 import SessionTable from './SessionTable'
 import SessionGrid from './SessionGrid'
 
@@ -10,7 +13,7 @@ import SessionGrid from './SessionGrid'
 // Data is fetched through the service layer, as in Demo-React-8.
 export default function SessionListPage() {
     const [showTable, setShowTable] = useState<boolean>(true)
-    const { data: sessions = [], isLoading, error } = useQuery<Session[], Error>({
+    const { data: sessions = [], isLoading, error, refetch } = useQuery<Session[], Error>({
         queryKey: ['sessions'],
         queryFn: SessionService.getSessions,
     })
@@ -38,14 +41,10 @@ export default function SessionListPage() {
             </header>
 
             {/* Conditional rendering (Demo-React-4): show loading, error, empty, table or grid */}
-            {isLoading && (
-                /* TODO: replace with the shared loading/error/empty components from task 22 */
-                <Spinner animation="border" role="status">
-                    <span className="visually-hidden">Loading sessions...</span>
-                </Spinner>)}
-            {error && <Alert variant="danger">{error.message}</Alert>}
+            {isLoading && <LoadingSpinner text="Loading sessions..." />}
+            {error && <ErrorAlert error={error} onRetry={refetch} />}
             {!isLoading && !error && sessions.length === 0 && (
-                <p>No course sessions have been created yet.</p>
+                <EmptyState message="No course sessions have been created yet." />
             )}
             {sessions.length > 0 && (showTable
                 ? <SessionTable sessions={sessions} />

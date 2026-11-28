@@ -5,7 +5,6 @@ import type { Session } from '../types/session'
 interface SessionTableProps { sessions : Session[]}
 
 // Shows sessions in a table. Only displays the data it receives (Demo-React-4);
-// fetching is done by SessionListPage.
 export default function SessionTable({ sessions } : SessionTableProps) {
     return (
         <div className="table-card">

@@ -6,7 +6,7 @@ import type { GroupDetails } from '../types/group'
 interface SessionGroupsTableProps {
     groups: GroupDetails[]
 }
-// Displays the groups in a session, with a dropdown row (like the group table in Session/Details in subapp1)
+// Displays the groups in a session in a dropdown row
 export default function SessionGroupsTable({ groups }: SessionGroupsTableProps) {
     const [openGroupId, setOpenGroupId] = useState<number | null>(null)
 
