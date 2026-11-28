@@ -4,6 +4,7 @@ import { Alert, Spinner } from 'react-bootstrap'
 import * as SessionService from '../services/sessionService'
 import type { SessionDetails } from '../types/session'
 import BackLink from '../components/BackLink'
+import SessionGroupsTable from './SessionGroupsTable'
 
 // Shows one course session with its groups and members.
 // The id is read from the URL with useParams, as in ItemUpdatePage (Demo-React-7).
@@ -17,7 +18,7 @@ export default function SessionDetailsPage() {
         enabled: !!id,
     })
 
-   return (
+    return (
         <div className="row justify-content-center py-4">
             <div className="col-lg-8 col-xl-6">
                 <BackLink />
@@ -53,8 +54,14 @@ export default function SessionDetailsPage() {
                             <dt className="col-5 col-sm-4 eyebrow">Random assignment</dt>
                             <dd className="col-7 col-sm-8">{session.randomAssignment ? 'Yes' : 'No'}</dd>
                         </dl>
+
+                        {/* Groups with members dropdown, like Session/Details in Subapp 1 */}
+                        {session.groups.length === 0
+                            ? <p>No groups have been created in this session yet. </p>
+                            : <SessionGroupsTable groups={session.groups} />}
                     </>
                 )}
             </div>
         </div>
-    )}
+    )
+}

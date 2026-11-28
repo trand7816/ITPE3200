@@ -257,6 +257,30 @@ p,
     white-space: nowrap;
 }
 
+/* ---- Members dropdown: session details ---- */
+/* Adapted from Subapp 1: React shows the member row only when it is open,
+   so .show and .collapsing (added by Bootstrap's collapse) are not needed */
+
+.members-toggle .bi {
+    display: inline-block;
+    transition: transform 0.15s ease;
+}
+
+/* Arrow toggle in active state, styled from aria-expanded="true" */
+.members-toggle[aria-expanded="true"] .bi {
+    transform: rotate(90deg);
+}
+
+.group-row:has(+ .member-row) td,
+.member-row td {
+    background-color: var(--bs-body-bg);
+}
+
+.group-row:has(+ .member-row) td {
+    border-bottom: 0;
+}
+
+
 .footer {
     border-top-color: var(--dividers) !important;
 }
