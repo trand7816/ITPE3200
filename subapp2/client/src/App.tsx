@@ -1,12 +1,17 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
+import { HomeRedirect } from './components/HomeRedirect'
 import { NavMenu } from './components/NavMenu'
+import { ProtectedRoute } from './components/ProtectedRoute'
 import { AuthProvider } from './contexts/AuthProvider.tsx'
 import SessionListPage from './sessions/SessionListPage'
 import SessionDetailsPage from './sessions/SessionDetailsPage'
+import { LoginPage } from './pages/LoginPage'
+import { RegisterPage } from './pages/RegisterPage'
 
 const queryClient = new QueryClient()
 
+// Temporary placeholder until the real pages are added
 function Page({ title }: { title: string }) {
   return <h1>{title}</h1>
 }
@@ -19,14 +24,26 @@ function App() {
 
         <main>
           <Routes>
-            <Route path="/" element={<Navigate to="/groups" replace />} />
-            <Route path="/groups" element={<Page title="Grupper" />} />
-            <Route path="/groups/:id" element={<Page title="Gruppedetaljer" />} />
-            <Route path="/sessions" element={<SessionListPage />} />
-            <Route path="/sessions/:id" element={<SessionDetailsPage />} />
-            <Route path="/students" element={<Page title="Studenter" />} />
-            <Route path="/students/:id" element={<Page title="Studentdetaljer" />} />
-            <Route path="*" element={<Page title="Siden finnes ikke" />} />
+            <Route path="/" element={<HomeRedirect />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+
+            {/* Teacher pages */}
+            <Route element={<ProtectedRoute role="Teacher" />}>
+              <Route path="/groups" element={<Page title="Groups" />} />
+              <Route path="/groups/:id" element={<Page title="Group details" />} />
+              <Route path="/sessions" element={<SessionListPage />} />
+              <Route path="/sessions/:id" element={<SessionDetailsPage />} />
+              <Route path="/students" element={<Page title="Students" />} />
+              <Route path="/students/:id" element={<Page title="Student details" />} />
+            </Route>
+
+            {/* Student pages */}
+            <Route element={<ProtectedRoute role="Student" />}>
+              <Route path="/join" element={<Page title="Join a session" />} />
+            </Route>
+
+            <Route path="*" element={<Page title="Page not found" />} />
           </Routes>
         </main>
       </AuthProvider>

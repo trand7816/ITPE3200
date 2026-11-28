@@ -2,11 +2,13 @@ using itpe3200.DAL;
 using itpe3200.DTOs;
 using itpe3200.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace itpe3200.Controllers;
 
 // ApiController returns 400 with the validation errors automatically when a DTO is invalid
 [ApiController]
+[Authorize(Roles = "Teacher")]
 [Route("api/session")]
 public class SessionAPIController : ControllerBase
 {

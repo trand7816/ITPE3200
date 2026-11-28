@@ -3,11 +3,16 @@ using itpe3200.DAL;
 using itpe3200.DTOs;
 using itpe3200.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace itpe3200.Controllers;
 
 // [ApiController] returns 400 with the validation errors automatically when a DTO is invalid.
+// [Authorize] on the class: every endpoint requires a logged-in user.
+// Each method also says which role it needs. Class and method attributes must both be satisfied,
+// so Teacher cannot be put on the class, or students could not reach Me.
 [ApiController]
+[Authorize]
 [Route("api/student")]
 public class StudentAPIController : ControllerBase
 {
@@ -21,6 +26,7 @@ public class StudentAPIController : ControllerBase
     }
 
     // GET api/student – all students
+    [Authorize(Roles = "Teacher")]
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
@@ -35,6 +41,7 @@ public class StudentAPIController : ControllerBase
     }
 
     // GET api/student/5 – one student with all groups the student is in
+    [Authorize(Roles = "Teacher")]
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
@@ -53,6 +60,8 @@ public class StudentAPIController : ControllerBase
         });
     }
 
+    // GET api/student/me – the groups of the logged-in student
+    [Authorize(Roles = "Student")]
     [HttpGet("me")]
     public async Task<IActionResult> Me()
     {
@@ -82,6 +91,7 @@ public class StudentAPIController : ControllerBase
     }
 
     // POST api/student – a student added by the teacher (not linked to a user account)
+    [Authorize(Roles = "Teacher")]
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] StudentDto dto)
     {
@@ -98,6 +108,7 @@ public class StudentAPIController : ControllerBase
     }
 
     // PUT api/student/5 – changes the students name
+    [Authorize(Roles = "Teacher")]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update(int id, [FromBody] StudentDto dto)
     {
@@ -121,6 +132,7 @@ public class StudentAPIController : ControllerBase
     }
 
     // DELETE api/student/5 – the students group memberships are deleted with the student (cascade)
+    [Authorize(Roles = "Teacher")]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
