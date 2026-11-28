@@ -399,3 +399,17 @@ p,
     padding: 0.2rem 0.75rem;
     border-radius: 999px;
 }
+
+/* ----- Fullscreen join code view (modal), from Subapp 1 ----- */
+
+.code-modal {
+    background: var(--bs-body-bg);
+    color: var(--bs-heading-color);
+}
+
+.code-modal-code {
+    font-family: monospace;
+    font-size: 50px;
+    letter-spacing: 0.3ch;
+    color: var(--primary-accent);
+}

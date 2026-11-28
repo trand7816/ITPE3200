@@ -1,16 +1,19 @@
+import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'react-router-dom'
-import { Alert, Spinner } from 'react-bootstrap'
+import { Alert, Button, Spinner } from 'react-bootstrap'
 import * as SessionService from '../services/sessionService'
 import type { SessionDetails } from '../types/session'
 import BackLink from '../components/BackLink'
 import SessionGroupsTable from './SessionGroupsTable'
+import JoinCodeModal from '../components/JoinCodeModal'
 
 // Shows one course session with its groups and members.
 // The id is read from the URL with useParams, as in ItemUpdatePage (Demo-React-7).
 export default function SessionDetailsPage() {
     const { id } = useParams<{ id: string }>()
     const sessionId = Number(id)
+    const [showCode, setShowCode] = useState<boolean>(false)
 
     const { data: session, isLoading, error } = useQuery<SessionDetails, Error>({
         queryKey: ['sessions', sessionId],
@@ -41,7 +44,16 @@ export default function SessionDetailsPage() {
                         {/* Session information as a definition list, like Session/Details in Subapp 1 */}
                         <dl className="row g-0 mb-4 detail-list">
                             <dt className="col-5 col-sm-4 eyebrow">Join code</dt>
-                            <dd className="col-7 col-sm-8">{session.joinCode}</dd>
+                            <dd className="col-7 col-sm-8">
+                                <div className="d-flex align-items-center gap-2">
+                                    <span>{session.joinCode}</span>
+                                    {/* Opens the join code in full screen */}
+                                    <Button variant="outline-secondary" onClick={() => setShowCode(true)}
+                                        aria-label="Show join code in full screen" title="Show join code">
+                                            <i className="bi bi-fullscreen" aria-hidden="true"></i>
+                                    </Button>
+                                </div>
+                            </dd>
 
                             <dt className="col-5 col-sm-4 eyebrow">Groups</dt>
                             <dd className="col-7 col-sm-8">
@@ -57,8 +69,14 @@ export default function SessionDetailsPage() {
 
                         {/* Groups with members dropdown, like Session/Details in Subapp 1 */}
                         {session.groups.length === 0
-                            ? <p>No groups have been created in this session yet. </p>
+                            ? <p>No groups have been created in this session yet.</p>
                             : <SessionGroupsTable groups={session.groups} />}
+                        
+                        <JoinCodeModal show={showCode}
+                            onHide={() => setShowCode(false)}
+                            sessionName={session.name}
+                            joinCode={session.joinCode}
+                        />
                     </>
                 )}
             </div>
