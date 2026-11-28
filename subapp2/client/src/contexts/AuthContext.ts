@@ -1,8 +1,12 @@
 import { createContext, useContext } from 'react'
+import type { LoginRequest } from '../types/auth'
+import type { User } from '../types/user'
 
 type AuthContextValue = {
   token: string | null
-  setToken: (token: string | null) => void
+  user: User | null
+  login: (credentials: LoginRequest) => Promise<void>
+  logout: () => void
 }
 
 export const AuthContext = createContext<AuthContextValue | undefined>(
