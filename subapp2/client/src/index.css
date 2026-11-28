@@ -362,3 +362,16 @@ p,
 .form-control::placeholder {
     color: var(--input-fields);
 }
+
+/* ========================================================================
+   6. CUSTOM COMPONENTS
+   ======================================================================== */
+
+   /*---- Pills ----*/
+
+.stat-pill {
+    background-color: var(--accent-deep);
+    color: var(--primary-accent);
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+}
