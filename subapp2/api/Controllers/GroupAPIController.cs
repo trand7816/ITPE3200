@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using itpe3200.DAL;
 using itpe3200.DTOs;
 using itpe3200.Models;
@@ -99,6 +100,19 @@ public class GroupAPIController : ControllerBase
         {
             _logger.LogWarning("[GroupAPIController] Group not found for GroupId {GroupId:0000}", id);
             return NotFound("Group not found.");
+        }
+
+        // Teachers can see every group, but a student only the groups they are a member of.
+        // Without this check, a student could read any group's members by changing the id.
+        if (User.IsInRole("Student"))
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var student = userId == null ? null : await _repo.GetStudentByIdentityUserId(userId);
+            if (student == null || !group.Members.Any(m => m.StudentId == student.Id))
+            {
+                _logger.LogWarning("[GroupAPIController] Student tried to open GroupId {GroupId:0000} without being a member", id);
+                return Forbid();
+            }
         }
 
         return Ok(ToGroupDetailsDto(group));

@@ -34,7 +34,6 @@ export default function StudentDetailsPage() {
                                 <h1 className="h3 mb-1">{student.name}</h1>
                             </div>
                             <div className="d-flex gap-1 flex-shrink-0">
-                                {/* TODO: edit page (task 18) and delete (task 19) */}
                                 <Link to={`/students/${student.id}/edit`} className="btn btn-sm btn-outline-secondary"
                                     aria-label={`Edit ${student.name}`} title="Edit student">
                                     <i className="bi bi-pencil" aria-hidden="true"></i>

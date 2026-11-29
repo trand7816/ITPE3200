@@ -46,7 +46,6 @@ export default function GroupDetailsPage() {
                                 <h1 className="h3 mb-1">{group.name}</h1>
                             </div>
                             <div className="d-flex gap-1 flex-shrink-0">
-                                {/* TODO: edit page (task 18) and delete (task 19) */}
                                 <Link to={`/groups/${group.id}/edit`} className="btn btn-sm btn-outline-secondary"
                                     aria-label={`Edit ${group.name}`} title="Edit group">
                                     <i className="bi bi-pencil" aria-hidden="true"></i>

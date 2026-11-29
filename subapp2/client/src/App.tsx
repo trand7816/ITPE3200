@@ -10,6 +10,7 @@ import SessionDetailsPage from './sessions/SessionDetailsPage'
 import SessionFormPage from './sessions/SessionFormPage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
+import { NotFoundPage } from './pages/NotFoundPage'
 import StudentListPage from './students/StudentListPage'
 import StudentDetailsPage from './students/StudentDetailsPage'
 import StudentFormPage from './students/StudentFormPage'
@@ -63,7 +64,7 @@ function App() {
                 <Route path="/join" element={<Page title="Join a session" />} />
               </Route>
 
-              <Route path="*" element={<Page title="Page not found" />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
         </Container>
       </AuthProvider>
