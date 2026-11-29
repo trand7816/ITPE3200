@@ -19,13 +19,13 @@
         @* Students: Return to homepage. *@
         @if (isTeacher)
         {
-            <a asp-action="@backTo" class="d-inline-block mb-5">
+            <a asp-action="@backTo" class="back-link">
                 <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to groups
             </a>
         }
         else
         {
-            <a asp-controller="Home" asp-action="Student" class="d-inline-block mb-3">
+            <a asp-controller="Home" asp-action="Student" class="back-link">
                 <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to home
             </a>
         }
@@ -52,7 +52,7 @@
                 else
                 {
                     <a asp-action="Leave" asp-route-id="@Model.Group.Id" class="btn btn-sm btn-outline-danger">
-                        Leave group
+                        Leave Group
                     </a>
                 }
             </div>

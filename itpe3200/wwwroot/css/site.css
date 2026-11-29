@@ -156,6 +156,18 @@ p,
     color: var(--bs-body-color);
 }
 
+/* "Back to ..." links at the top of the pages: no underline and the same spacing on every page */
+.back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    text-decoration: none;
+}
+
+.back-link:hover,
+.back-link:focus {
+    text-decoration: none;
+}
+
 /* Removes bullet points from validation error messages, because they break design */
 .validation-summary-errors ul {
     list-style: none;

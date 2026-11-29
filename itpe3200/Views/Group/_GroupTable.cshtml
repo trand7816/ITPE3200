@@ -43,15 +43,15 @@
         }
         else
         {
-            <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+           <ul class="list-unstyled d-flex flex-wrap gap-2 mb-3">
                 @foreach (var member in Model.Members)
                 {
                     <li class="stat-pill">@member.Student?.Name</li>
                 }
-                <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-sm btn-primary">
-                    <i class="bi bi-plus" aria-hidden="true"></i> Add member
-                </a>
             </ul>
+            <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-sm btn-primary">
+                Manage Members
+            </a>
         }
     </td>
 </tr>
