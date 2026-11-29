@@ -4,7 +4,7 @@ using itpe3200.Models;
 using itpe3200.Services;
 using Microsoft.AspNetCore.Mvc;
 
-namespace itpe3200.Models;
+namespace itpe3200.Controllers;
 
 [ApiController]
 [Route("api/group")]
@@ -115,6 +115,43 @@ public class GroupAPIController : ControllerBase
 
         //Returns api response "201 created" with the group DTO
         return CreatedAtAction(nameof(GetById), new { id = group.Id }, ToGroupDto(group));
+    }
+
+    //PUT api/group/{id} updates an existing group
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> Update(int id, GroupDto dto)
+    {
+        var group = await _repo.GetGroupById(id);
+
+        if (group == null)
+        {
+            _logger.LogWarning("Group {GroupId} not found", id);
+            return NotFound("Group not found.");
+        }
+        
+        if (dto.MaxSize < group.Members.Count)
+        {
+            _logger.LogWarning("Invalid maximum size for group {GroupId}", id);
+            return BadRequest("Maximum group size cannot be less than the current number of members.");
+        }
+
+        if (dto.CourseSessionId != group.CourseSessionId)
+        {
+            _logger.LogWarning("Attempt to change course session for group {GroupId}", id);
+            return BadRequest("The course session of an existing group cannot be changed.");
+        }
+
+        group.Name = dto.Name;
+        group.MaxSize = dto.MaxSize;
+
+        if (!await _repo.UpdateGroup(group))
+        {
+            _logger.LogError("Group update failed for {GroupId}", id);
+            return StatusCode(500, "Could not update the group.");
+        }
+
+        _logger.LogInformation("Group {GroupId} updated", id);
+        return Ok(ToGroupDto(group));
     }
     
     //Delete api/group/{id} deletes a specific group
