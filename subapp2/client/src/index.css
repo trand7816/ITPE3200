@@ -257,6 +257,30 @@ p,
     white-space: nowrap;
 }
 
+/* ---- Members dropdown: session details ---- */
+/* Adapted from Subapp 1: React shows the member row only when it is open,
+   so .show and .collapsing (added by Bootstrap's collapse) are not needed */
+
+.members-toggle .bi {
+    display: inline-block;
+    transition: transform 0.15s ease;
+}
+
+/* Arrow toggle in active state, styled from aria-expanded="true" */
+.members-toggle[aria-expanded="true"] .bi {
+    transform: rotate(90deg);
+}
+
+.group-row:has(+ .member-row) td,
+.member-row td {
+    background-color: var(--bs-body-bg);
+}
+
+.group-row:has(+ .member-row) td {
+    border-bottom: 0;
+}
+
+
 .footer {
     border-top-color: var(--dividers) !important;
 }
@@ -361,4 +385,31 @@ p,
 
 .form-control::placeholder {
     color: var(--input-fields);
+}
+
+/* ========================================================================
+   6. CUSTOM COMPONENTS
+   ======================================================================== */
+
+   /*---- Pills ----*/
+
+.stat-pill {
+    background-color: var(--accent-deep);
+    color: var(--primary-accent);
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+}
+
+/* ----- Fullscreen join code view (modal), from Subapp 1 ----- */
+
+.code-modal {
+    background: var(--bs-body-bg);
+    color: var(--bs-heading-color);
+}
+
+.code-modal-code {
+    font-family: monospace;
+    font-size: 50px;
+    letter-spacing: 0.3ch;
+    color: var(--primary-accent);
 }

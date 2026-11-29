@@ -4,8 +4,12 @@ import { HomeRedirect } from './components/HomeRedirect'
 import { NavMenu } from './components/NavMenu'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { AuthProvider } from './contexts/AuthProvider.tsx'
+import SessionListPage from './sessions/SessionListPage'
+import SessionDetailsPage from './sessions/SessionDetailsPage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
+import StudentListPage from './students/StudentListPage'
+import StudentDetailsPage from './students/StudentDetailsPage'
 
 const queryClient = new QueryClient()
 
@@ -30,10 +34,10 @@ function App() {
             <Route element={<ProtectedRoute role="Teacher" />}>
               <Route path="/groups" element={<Page title="Groups" />} />
               <Route path="/groups/:id" element={<Page title="Group details" />} />
-              <Route path="/sessions" element={<Page title="Course sessions" />} />
-              <Route path="/sessions/:id" element={<Page title="Session details" />} />
-              <Route path="/students" element={<Page title="Students" />} />
-              <Route path="/students/:id" element={<Page title="Student details" />} />
+              <Route path="/sessions" element={<SessionListPage />} />
+              <Route path="/sessions/:id" element={<SessionDetailsPage />} />
+              <Route path="/students" element={<StudentListPage />} />
+              <Route path="/students/:id" element={<StudentDetailsPage />} />
             </Route>
 
             {/* Student pages */}
