@@ -165,4 +165,28 @@ public class GroupAPIController : ControllerBase
             _ => BadRequest("Could not add the student to the group.")
         };
     }
+
+    // DELETE api/group/{groupId}/members/{studentId} removes a student from a group
+    [HttpDelete("{groupId:int}/members/{studentId:int}")]
+    public async Task<IActionResult> RemoveMember(int groupId, int studentId)
+    {
+        var group = await _repo.GetGroupById(groupId);
+        if (group == null)
+        {
+            _logger.LogWarning("Group {GroupId} not found", groupId);
+            return NotFound("Group not found.");
+        }
+        if (!group.Members.Any(m => m.StudentId == studentId))
+        {
+            _logger.LogWarning("Student {StudentId} is not a member of group {GroupId}", studentId, groupId);
+            return NotFound("The student is not a member of this group.");
+        }
+        if (!await _repo.RemoveStudentFromGroup(studentId, groupId))
+        {
+            _logger.LogError("Could not remove student {StudentId} from group {GroupId}", studentId, groupId);
+            return StatusCode(500, "Could not remove the student from the group.");
+        }
+        _logger.LogInformation("Student {StudentId} removed from group {GroupId}", studentId, groupId);
+        return NoContent();
+    }
 } 
