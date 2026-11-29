@@ -1,5 +1,10 @@
+using System.Text;
+using itpe3200;
 using itpe3200.DAL;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 using Serilog;
 using Serilog.Events;
@@ -19,6 +24,39 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped<ICourseRepository, CourseRepository>();
+
+// Identity: user accounts, password hashing and the roles Teacher and Student.
+// AppDbContext inherits from IdentityDbContext, so the Identity tables are in our database.
+builder.Services.AddIdentity<IdentityUser, IdentityRole>()
+    .AddEntityFrameworkStores<AppDbContext>()
+    .AddDefaultTokenProviders();
+
+// JWT: the API reads the token from the Authorization header instead of a cookie (as in Demo-React-9)
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(options =>
+{
+    options.SaveToken = true;
+    options.RequireHttpsMetadata = false; // the app runs on http://localhost
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ValidateIssuerSigningKey = true,
+        ValidIssuer = builder.Configuration["Jwt:Issuer"],
+        ValidAudience = builder.Configuration["Jwt:Audience"],
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(
+            builder.Configuration["Jwt:Key"]
+                ?? throw new InvalidOperationException("JWT key not found in configuration.")))
+    };
+});
+
+builder.Services.AddAuthorization();
 
 // CORS so the React app (localhost:5173) can call the API
 builder.Services.AddCors(options =>
@@ -50,6 +88,9 @@ app.UseExceptionHandler();
 
 // Applies the migrations and adds the test data
 DbInit.Seed(app);
+
+// Creates the roles Teacher and Student, and the demo teacher account
+await IdentitySeed.SeedAsync(app);
 
 if (app.Environment.IsDevelopment())
 {
