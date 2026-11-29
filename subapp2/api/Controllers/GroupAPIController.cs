@@ -86,4 +86,83 @@ public class GroupAPIController : ControllerBase
 
         return Ok(ToGroupDetailsDto(group));
     }
-}
+
+    //POST api/group Creates a group in a course session
+    [HttpPost]
+    public async Task<IActionResult> Create(GroupDto dto)
+    {
+        var session = await _repo.GetSessionById(dto.CourseSessionId);
+        if (session == null)
+        {
+            _logger.LogWarning("Course session {SessionId} not found", dto.CourseSessionId);
+            return NotFound("Course session not found.");
+        }
+
+        var group = new Group
+        {
+            Name = dto.Name,
+            MaxSize = dto.MaxSize,
+            CourseSessionId = dto.CourseSessionId
+        };
+
+        if (!await _repo.CreateGroup(group))
+        {
+            _logger.LogError("Group creation failed for {@Group}", dto);
+            return StatusCode(500, "Could not create the group.");
+        }
+
+        _logger.LogInformation("Group {GroupId} created", group.Id);
+
+        //Returns api response "201 created" with the group DTO
+        return CreatedAtAction(nameof(GetById), new { id = group.Id }, ToGroupDto(group));
+    }
+    
+    //Delete api/group/{id} deletes a specific group
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var group = await _repo.GetGroupById(id);
+        if (group == null)
+        {
+            _logger.LogWarning("Group {GroupId} not found", id);
+            return NotFound("Group not found.");
+        }
+
+        if (!await _repo.DeleteGroup(id))
+        {
+            _logger.LogError("Group deletion failed for {GroupId}", id);
+            return StatusCode(500, "Could not delete the group.");
+        }
+        _logger.LogInformation("Group {GroupId} deleted", id);
+
+        //Returns successful operation without returning content such as group information
+        return NoContent();
+    }
+    // POST api/group/{groupId}/members/{studentId} adds a student to a group (for teachers)
+    [HttpPost("{groupId:int}/members/{studentId:int}")]
+    public async Task<IActionResult> AddMember(int groupId, int studentId)
+    {
+        var result = await _repo.AssignStudentToGroup(studentId, groupId);
+        if (result == GroupJoinResult.Success)
+        {
+            _logger.LogInformation("Student {StudentId} added to group {GroupId}", studentId, groupId);
+            return Ok();
+        }
+        if (result == GroupJoinResult.DatabaseError)
+        {
+            _logger.LogError("Could not add student {StudentId} to group {GroupId}", studentId, groupId);
+            return StatusCode(500, "Could not add the student to the group.");
+        }
+        
+        _logger.LogWarning("Student {StudentId} could not join group {GroupId}: {Result}", studentId, groupId, result);
+        //Returns an appropriate response for unsuccsessful assignments
+        return result switch
+        {
+            GroupJoinResult.GroupNotFound => NotFound("Group not found."),
+            GroupJoinResult.StudentNotFound => NotFound("Student not found."),
+            GroupJoinResult.GroupFull => BadRequest("The group is full."),
+            GroupJoinResult.AlreadyInSession => BadRequest("The student already belongs to a group in this course session."),
+            _ => BadRequest("Could not add the student to the group.")
+        };
+    }
+} 
