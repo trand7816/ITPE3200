@@ -26,7 +26,6 @@ export default function StudentTable({ students }: StudentTableProps) {
                             <td>Groups will be here</td>
                             <td className="col-fit">
                                 <div className="d-flex justify-content-end gap-1">
-                                    {/* TODO: edit page (task 18) and delete (task 19) */}
                                     <Link to={`/students/${student.id}/edit`} className="btn btn-sm btn-outline-secondary"
                                         aria-label={`Edit ${student.name}`} title="Edit student">
                                         <i className="bi bi-pencil" aria-hidden="true"></i>

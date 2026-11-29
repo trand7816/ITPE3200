@@ -48,7 +48,6 @@ export default function GroupListPage() {
                         {sessions.length} {sessions.length === 1 ? 'session' : 'sessions'}
                     </span>
                 </div>
-                {/* TODO: form page from task 18 */}
                 <Link to="/groups/new" className="btn btn-primary">Create group</Link>
             </header>
 
