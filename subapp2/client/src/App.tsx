@@ -16,6 +16,7 @@ import GroupListPage from './groups/GroupListPage'
 import GroupDeletePage from './groups/GroupDeletePage'
 import SessionDeletePage from './sessions/SessionDeletePage'
 import StudentDeletePage from './students/StudentDeletePage'
+import StudentHomePage from './home/StudentHomePage.tsx'
 
 const queryClient = new QueryClient()
 
@@ -32,30 +33,31 @@ function App() {
 
         <Container as="main">
           <Routes>
-              <Route path="/" element={<HomeRedirect />} />
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/register" element={<RegisterPage />} />
+            <Route path="/" element={<HomeRedirect />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
 
-              {/* Teacher pages */}
-              <Route element={<ProtectedRoute role="Teacher" />}>
-                <Route path="/groups" element={<GroupListPage />} />
-                <Route path="/groups/:id" element={<GroupDetailsPage />} />
-                <Route path="/sessions" element={<SessionListPage />} />
-                <Route path="/sessions/:id" element={<SessionDetailsPage />} />
-                <Route path="/students" element={<StudentListPage />} />
-                <Route path="/students/:id" element={<StudentDetailsPage />} />
-                <Route path="/groups/:id/delete" element={<GroupDeletePage />} />
-                <Route path="/sessions/:id/delete" element={<SessionDeletePage />} />
-                <Route path="/students/:id/delete" element={<StudentDeletePage />} />
-              </Route>
+            {/* Teacher pages */}
+            <Route element={<ProtectedRoute role="Teacher" />}>
+              <Route path="/groups" element={<GroupListPage />} />
+              <Route path="/groups/:id" element={<GroupDetailsPage />} />
+              <Route path="/sessions" element={<SessionListPage />} />
+              <Route path="/sessions/:id" element={<SessionDetailsPage />} />
+              <Route path="/students" element={<StudentListPage />} />
+              <Route path="/students/:id" element={<StudentDetailsPage />} />
+              <Route path="/groups/:id/delete" element={<GroupDeletePage />} />
+              <Route path="/sessions/:id/delete" element={<SessionDeletePage />} />
+              <Route path="/students/:id/delete" element={<StudentDeletePage />} />
+            </Route>
 
-              {/* Student pages */}
-              <Route element={<ProtectedRoute role="Student" />}>
-                <Route path="/join" element={<Page title="Join a session" />} />
-              </Route>
+            {/* Student pages */}
+            <Route element={<ProtectedRoute role="Student" />}>
+              <Route path="/student" element={<StudentHomePage />} />
+              <Route path="/join" element={<Page title="Join a session" />} />
+            </Route>
 
-              <Route path="*" element={<Page title="Page not found" />} />
-            </Routes>
+            <Route path="*" element={<Page title="Page not found" />} />
+          </Routes>
         </Container>
       </AuthProvider>
     </QueryClientProvider>

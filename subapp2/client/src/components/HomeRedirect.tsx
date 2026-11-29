@@ -3,6 +3,7 @@ import { useAuth } from '../contexts/AuthContext'
 import WelcomePage from '../home/WelcomePage'
 
 // Sends the user to the right start page based on the role
+// Logged out: the welcome page. Logged in: the right start page based on the role
 export function HomeRedirect() {
   const { user } = useAuth()
 
@@ -10,5 +11,5 @@ export function HomeRedirect() {
     return <WelcomePage />
   }
 
-  return <Navigate to={user.role === 'Teacher' ? '/groups' : '/join'} replace />
+  return <Navigate to={user.role === 'Teacher' ? '/groups' : '/student'} replace />
 }
