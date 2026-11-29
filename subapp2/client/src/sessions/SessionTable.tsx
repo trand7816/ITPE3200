@@ -14,7 +14,6 @@ export default function SessionTable({ sessions } : SessionTableProps) {
                         <th>Name</th>
                         <th>Join code</th>
                         <th>Groups</th>
-                        <th>Group size</th>
                         <th>Assignment type</th>
                     </tr>
                 </thead>
@@ -25,8 +24,7 @@ export default function SessionTable({ sessions } : SessionTableProps) {
                                 <Link to={`/sessions/${session.id}`}>{session.name}</Link>
                             </td>
                             <td>{session.joinCode}</td>
-                            <td>{session.maxGroups}</td>
-                            <td>{session.groupSize}</td>
+                            <td><span className="stat-pill">{session.maxGroups}</span></td>
                             <td>{session.randomAssignment ? 'Random' : 'Students choose'}</td>
                         </tr>
                     ))}

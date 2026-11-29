@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { Link } from 'react-router-dom'
 import * as StudentService from '../services/studentService'
 import type { Student } from '../types/student'
 import { LoadingSpinner } from '../components/LoadingSpinner'
@@ -23,6 +24,8 @@ export default function StudentListPage() {
                         {students.length} {students.length === 1 ? 'student' : 'students'}
                     </span>
                 </div>
+                {/* TODO: form page from task 18 */}
+                <Link to="/students/new" className="btn btn-primary">Add student</Link>
             </header>
 
             {/* Conditional rendering (Demo-React-4): show loading, error, empty, or table */}
