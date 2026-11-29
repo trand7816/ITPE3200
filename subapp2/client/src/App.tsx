@@ -19,6 +19,7 @@ import GroupDeletePage from './groups/GroupDeletePage'
 import SessionDeletePage from './sessions/SessionDeletePage'
 import StudentDeletePage from './students/StudentDeletePage'
 import GroupFormPage from './groups/GroupFormPage'
+import JoinPage from './join/JoinPage'
 
 const queryClient = new QueryClient()
 
@@ -60,7 +61,7 @@ function App() {
 
               {/* Student pages */}
               <Route element={<ProtectedRoute role="Student" />}>
-                <Route path="/join" element={<Page title="Join a session" />} />
+                <Route path="/join" element={<JoinPage />} />
               </Route>
 
               <Route path="*" element={<Page title="Page not found" />} />
