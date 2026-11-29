@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import { Button, Form } from 'react-bootstrap'
 import { getStudents } from '../services/studentService'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -8,13 +8,16 @@ import type { GroupDetails } from '../types/group'
 import { LoadingSpinner } from '../components/LoadingSpinner'
 import { ErrorAlert } from '../components/ErrorAlert'
 import BackLink from '../components/BackLink'
+import { useAuth } from '../contexts/AuthContext'
 
-
-// Shows one group with its members. The teacher can remove a member from the group.
+// Shows one group with its members. Teachers can also edit, delete and add or remove members; students can leave the group.
 export default function GroupDetailsPage() {
     const { id } = useParams<{ id: string }>()
     const groupId = Number(id)
     const queryClient = useQueryClient()
+    const { user } = useAuth()
+    // Students can also open this page, but only teachers can edit, delete and manage members
+    const isTeacher = user?.role === 'Teacher'
 
     const { data: group, isLoading, error, refetch } = useQuery<GroupDetails, Error>({
         queryKey: ['groups', groupId],
@@ -26,6 +29,7 @@ export default function GroupDetailsPage() {
     const { data: students } = useQuery({
         queryKey: ['students'],
         queryFn: getStudents,
+        enabled: isTeacher,
     })
 
     // The student chosen in the dropdown ('' = nothing chosen yet)
@@ -55,13 +59,13 @@ export default function GroupDetailsPage() {
         },
     })
 
-    // Students who are not already in a group
+    // Students who are not already in this group
     const availableStudents = students?.filter(
         student => !group?.members.some(member => member.studentId === student.id)
     ) ?? []
 
-    // Sends the chosen students to the API (the form's onSubmit, as in Demo-React-6)
-    function handleAddMember(e: React.FormEvent<HTMLFormElement>) {
+    // Sends the chosen student to the API (the form's onSubmit, as in Demo-React-6)
+    function handleAddMember(e: FormEvent<HTMLFormElement>) {
         e.preventDefault()
         addMutation.mutate(Number(selectedStudentId))
     }
@@ -80,16 +84,22 @@ export default function GroupDetailsPage() {
                                 <p className="eyebrow mb-1">Details</p>
                                 <h1 className="h3 mb-1">{group.name}</h1>
                             </div>
-                            <div className="d-flex gap-1 flex-shrink-0">
-                                <Link to={`/groups/${group.id}/edit`} className="btn btn-sm btn-outline-secondary"
-                                    aria-label={`Edit ${group.name}`} title="Edit group">
-                                    <i className="bi bi-pencil" aria-hidden="true"></i>
+                            {isTeacher ? (
+                                <div className="d-flex gap-1 flex-shrink-0">
+                                    <Link to={`/groups/${group.id}/edit`} className="btn btn-sm btn-outline-secondary"
+                                        aria-label={`Edit ${group.name}`} title="Edit group">
+                                        <i className="bi bi-pencil" aria-hidden="true"></i>
+                                    </Link>
+                                    <Link to={`/groups/${group.id}/delete`} className="btn btn-sm btn-outline-danger"
+                                        aria-label={`Delete ${group.name}`} title="Delete group">
+                                        <i className="bi bi-trash3" aria-hidden="true"></i>
+                                    </Link>
+                                </div>
+                            ) : (
+                                <Link to={`/groups/${group.id}/leave`} className="btn btn-sm btn-outline-danger flex-shrink-0">
+                                    Leave group
                                 </Link>
-                                <Link to={`/groups/${group.id}/delete`} className="btn btn-sm btn-outline-danger"
-                                    aria-label={`Delete ${group.name}`} title="Delete group">
-                                    <i className="bi bi-trash3" aria-hidden="true"></i>
-                                </Link>
-                            </div>
+                            )}
                         </header>
 
                         {/* Group information as a definition list */}
@@ -114,38 +124,43 @@ export default function GroupDetailsPage() {
                                     {group.members.map(member => (
                                         <li key={member.studentId} className="d-flex justify-content-between align-items-center py-2">
                                             {member.name}
-                                            <Button variant="outline-danger" size="sm"
-                                                onClick={() => removeMutation.mutate(member.studentId)}
-                                                disabled={removeMutation.isPending}
-                                                aria-label={`Remove ${member.name} from the group`} title="Remove from group">
-                                                <i className="bi bi-x-lg" aria-hidden="true"></i>
-                                            </Button>
+                                            {isTeacher && (
+                                                <Button variant="outline-danger" size="sm"
+                                                    onClick={() => removeMutation.mutate(member.studentId)}
+                                                    disabled={removeMutation.isPending}
+                                                    aria-label={`Remove ${member.name} from the group`} title="Remove from group">
+                                                    <i className="bi bi-x-lg" aria-hidden="true"></i>
+                                                </Button>
+                                            )}
                                         </li>
                                     ))}
                                 </ul>
                             )}
+
                             {/* Teacher adds a student to the group */}
-                            <Form onSubmit={handleAddMember} className="border-top pt-3 mt-3">
-                                {addMutation.error && <ErrorAlert error={addMutation.error} />}
-                                <Form.Label htmlFor="studentId">Add a student</Form.Label>
-                                <div className="d-flex gap-2">
-                                    <Form.Select
-                                        id="studentId"
-                                        value={selectedStudentId}
-                                        onChange={e => setSelectedStudentId(e.target.value)}
-                                        required
-                                    >
-                                        <option value="">-- Select student --</option>
-                                        {availableStudents.map(student => (
-                                            <option key={student.id} value={student.id}>{student.name}</option>
-                                        ))}
-                                    </Form.Select>
-                                    <Button type="submit" className="flex-shrink-0"
-                                        disabled={addMutation.isPending || group.memberCount >= group.maxSize}>
-                                        Add student
-                                    </Button>
-                                </div>
-                            </Form>
+                            {isTeacher && (
+                                <Form onSubmit={handleAddMember} className="border-top pt-3 mt-3">
+                                    {addMutation.error && <ErrorAlert error={addMutation.error} />}
+                                    <Form.Label htmlFor="studentId">Add a student</Form.Label>
+                                    <div className="d-flex gap-2">
+                                        <Form.Select
+                                            id="studentId"
+                                            value={selectedStudentId}
+                                            onChange={e => setSelectedStudentId(e.target.value)}
+                                            required
+                                        >
+                                            <option value="">-- Select student --</option>
+                                            {availableStudents.map(student => (
+                                                <option key={student.id} value={student.id}>{student.name}</option>
+                                            ))}
+                                        </Form.Select>
+                                        <Button type="submit" className="flex-shrink-0"
+                                            disabled={addMutation.isPending || group.memberCount >= group.maxSize}>
+                                            Add student
+                                        </Button>
+                                    </div>
+                                </Form>
+                            )}
                         </div>
                     </>
                 )}

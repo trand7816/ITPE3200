@@ -11,11 +11,15 @@ interface DeleteConfirmCardProps {
     error: unknown
     onConfirm: () => void
     children: ReactNode
+    confirmText?: string
+    pendingText?: string
 }
 
-// Shared card for the delete pages, with the same layout as the delete pages in Subapp 1:
+// Shared card for the delete pages and the leave page, with the same layout as in Subapp 1:
 // a red header and button for the action that cannot be undone, a yellow box with the consequences, and Cancel.
-export default function DeleteConfirmCard({ title, question, warning, isPending, error, onConfirm, children }: DeleteConfirmCardProps) {
+export default function DeleteConfirmCard({ title, question, warning, isPending, error, onConfirm, children,
+    confirmText = 'Delete', pendingText = 'Deleting...'
+}: DeleteConfirmCardProps) {
     const navigate = useNavigate()
 
     return (
@@ -30,7 +34,7 @@ export default function DeleteConfirmCard({ title, question, warning, isPending,
                 {error != null && <ErrorAlert error={error} />}
                 <div className="d-flex gap-2">
                     <Button variant="danger" onClick={onConfirm} disabled={isPending}>
-                        {isPending ? 'Deleting...' : 'Delete'}
+                        {isPending ? pendingText : confirmText}
                     </Button>
                     {/* Cancel goes back to the page the user came from, like BackLink */}
                     <Button variant="secondary" onClick={() => navigate(-1)} disabled={isPending}>

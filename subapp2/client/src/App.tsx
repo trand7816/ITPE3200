@@ -44,7 +44,6 @@ function App() {
             <Route element={<ProtectedRoute role="Teacher" />}>
               <Route path="/groups" element={<GroupListPage />} />
               <Route path="/groups/new" element={<GroupFormPage />} />
-              <Route path="/groups/:id" element={<GroupDetailsPage />} />
               <Route path="/groups/:id/edit" element={<GroupFormPage />} />
               <Route path="/groups/:id/delete" element={<GroupDeletePage />} />
 
@@ -65,6 +64,11 @@ function App() {
             <Route element={<ProtectedRoute role="Student" />}>
               <Route path="/student" element={<StudentHomePage />} />
               <Route path="/join" element={<Page title="Join a session" />} />
+            </Route>
+
+            {/* Pages for all logged-in users */}
+            <Route element={<ProtectedRoute />}>
+              <Route path="/groups/:id" element={<GroupDetailsPage />} />
             </Route>
 
             <Route path="*" element={<Page title="Page not found" />} />
