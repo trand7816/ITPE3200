@@ -30,7 +30,6 @@ export default function GroupTable({ groups }: GroupTableProps) {
                             <td><span className="stat-pill">{group.memberCount} / {group.maxSize}</span></td>
                             <td className="col-fit">
                                 <div className="d-flex justify-content-end gap-1">
-                                    {/* TODO: edit page (task 18) and delete (task 19) */}
                                     <Link to={`/groups/${group.id}/edit`} className="btn btn-sm btn-outline-secondary"
                                         aria-label={`Edit ${group.name}`} title="Edit group">
                                         <i className="bi bi-pencil" aria-hidden="true"></i>

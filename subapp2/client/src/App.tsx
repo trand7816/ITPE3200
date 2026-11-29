@@ -10,6 +10,7 @@ import SessionDetailsPage from './sessions/SessionDetailsPage'
 import SessionFormPage from './sessions/SessionFormPage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
+import { NotFoundPage } from './pages/NotFoundPage'
 import StudentListPage from './students/StudentListPage'
 import StudentDetailsPage from './students/StudentDetailsPage'
 import StudentFormPage from './students/StudentFormPage'
@@ -20,13 +21,10 @@ import SessionDeletePage from './sessions/SessionDeletePage'
 import StudentDeletePage from './students/StudentDeletePage'
 import StudentHomePage from './home/StudentHomePage'
 import GroupFormPage from './groups/GroupFormPage'
+import JoinPage from './join/JoinPage'
+import GroupLeavePage from './groups/GroupLeavePage'
 
 const queryClient = new QueryClient()
-
-// Temporary placeholder until the real pages are added
-function Page({ title }: { title: string }) {
-  return <h1>{title}</h1>
-}
 
 function App() {
   return (
@@ -63,7 +61,8 @@ function App() {
             {/* Student pages */}
             <Route element={<ProtectedRoute role="Student" />}>
               <Route path="/student" element={<StudentHomePage />} />
-              <Route path="/join" element={<Page title="Join a session" />} />
+              <Route path="/join" element={<JoinPage />} />
+              <Route path="/groups/:id/leave" element={<GroupLeavePage />} />
             </Route>
 
             {/* Pages for all logged-in users */}
@@ -71,7 +70,7 @@ function App() {
               <Route path="/groups/:id" element={<GroupDetailsPage />} />
             </Route>
 
-            <Route path="*" element={<Page title="Page not found" />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Container>
       </AuthProvider>

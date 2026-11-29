@@ -29,7 +29,6 @@ export default function SessionListPage() {
                         {sessions.length} {sessions.length === 1 ? 'session' : 'sessions'}
                     </span>
                 </div>
-                {/* TODO: form page from task 18 */}
                 <Link to="/sessions/new" className="btn btn-primary">Create session</Link>
             </header>
             <div className="d-flex justify-content-end mb-3">
