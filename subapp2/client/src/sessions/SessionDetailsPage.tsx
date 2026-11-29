@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { Button } from 'react-bootstrap'
 import * as SessionService from '../services/sessionService'
 import type { SessionDetails } from '../types/session'
@@ -37,6 +37,17 @@ export default function SessionDetailsPage() {
                             <div>
                                 <p className="eyebrow mb-1">Details</p>
                                 <h1 className="h3 mb-1">{session.name}</h1>
+                            </div>
+                            <div className="d-flex gap-1 flex-shrink-0">
+                                {/* TODO: edit page (task 18) and delete (task 19) */}
+                                <Link to={`/sessions/${session.id}/edit`} className="btn btn-sm btn-outline-secondary"
+                                    aria-label={`Edit ${session.name}`} title="Edit session">
+                                    <i className="bi bi-pencil" aria-hidden="true"></i>
+                                </Link>
+                                <Link to={`/sessions/${session.id}/delete`} className="btn btn-sm btn-outline-danger"
+                                    aria-label={`Delete ${session.name}`} title="Delete session">
+                                    <i className="bi bi-trash3" aria-hidden="true"></i>
+                                </Link>
                             </div>
                         </header>
 
