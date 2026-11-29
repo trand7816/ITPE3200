@@ -231,6 +231,7 @@ p,
     background-color: var(--card-bg);
     border: 1px solid var(--bs-border-color);
     border-radius: 1rem;
+    overflow: hidden;
 }
 
 .table-card .table {

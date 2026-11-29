@@ -10,7 +10,8 @@ import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
 import StudentListPage from './students/StudentListPage'
 import StudentDetailsPage from './students/StudentDetailsPage'
-import GroupDetailsPage from './groups/GroupDetailsPage.tsx'
+import GroupDetailsPage from './groups/GroupDetailsPage'
+import GroupListPage from './groups/GroupListPage'
 
 const queryClient = new QueryClient()
 
@@ -33,7 +34,7 @@ function App() {
 
             {/* Teacher pages */}
             <Route element={<ProtectedRoute role="Teacher" />}>
-              <Route path="/groups" element={<Page title="Groups" />} />
+              <Route path="/groups" element={<GroupListPage />} />
               <Route path="/groups/:id" element={<GroupDetailsPage />} />
               <Route path="/sessions" element={<SessionListPage />} />
               <Route path="/sessions/:id" element={<SessionDetailsPage />} />

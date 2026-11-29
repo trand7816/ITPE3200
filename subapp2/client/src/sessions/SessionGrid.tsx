@@ -19,9 +19,7 @@ export default function SessionGrid({ sessions }: SessionGridProps) {
                                     {session.maxGroups} {session.maxGroups === 1 ? 'group' : 'groups'}
                                 </span>
                             </div>
-                            <Link to={`/sessions/${session.id}`} className="btn btn-primary">
-                                View details<i className="bi bi-arrow-right ms-1" aria-hidden="true"></i>
-                            </Link>
+                            <Link to={`/sessions/${session.id}`} className="btn btn-primary">Details</Link>
                         </Card.Body>
                     </Card>
                 </Col>
