@@ -2,13 +2,17 @@ using itpe3200.DAL;
 using itpe3200.DTOs;
 using itpe3200.Models;
 using itpe3200.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace itpe3200.Controllers;
 
+// [Authorize] on the class: every endpoint requires a logged-in user.
+// The role is set per action, as in StudentAPIController. Teacher is not set on the class,
+// since the attributes are combined, and students would then be blocked from GetById.
 [ApiController]
 [Route("api/group")]
-
+[Authorize]
 public class GroupAPIController : ControllerBase
 {
     private readonly ICourseRepository _repo;
@@ -50,6 +54,7 @@ public class GroupAPIController : ControllerBase
 
     //GET api/group retrieves groups with optional search/filtering on sessionId and name
     [HttpGet]
+    [Authorize(Roles = "Teacher")]
     public async Task<IActionResult> GetAll(string? search, int? sessionId)
     {
         var groups = await _repo.GetAllGroups();
@@ -75,6 +80,7 @@ public class GroupAPIController : ControllerBase
 
     //GET api/group/{id} retrieves a specific group and its members
     [HttpGet("{id:int}")]
+    [Authorize(Roles = "Teacher,Student")]
     public async Task<IActionResult> GetById(int id)
     {
         var group = await _repo.GetGroupById(id);
@@ -89,6 +95,7 @@ public class GroupAPIController : ControllerBase
 
     //POST api/group Creates a group in a course session
     [HttpPost]
+    [Authorize(Roles = "Teacher")]
     public async Task<IActionResult> Create(GroupDto dto)
     {
         var session = await _repo.GetSessionById(dto.CourseSessionId);
@@ -119,6 +126,7 @@ public class GroupAPIController : ControllerBase
 
     //PUT api/group/{id} updates an existing group
     [HttpPut("{id:int}")]
+    [Authorize(Roles = "Teacher")]
     public async Task<IActionResult> Update(int id, GroupDto dto)
     {
         var group = await _repo.GetGroupById(id);
@@ -156,6 +164,7 @@ public class GroupAPIController : ControllerBase
     
     //Delete api/group/{id} deletes a specific group
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = "Teacher")]
     public async Task<IActionResult> Delete(int id)
     {
         var group = await _repo.GetGroupById(id);
@@ -177,6 +186,7 @@ public class GroupAPIController : ControllerBase
     }
     // POST api/group/{groupId}/members/{studentId} adds a student to a group (for teachers)
     [HttpPost("{groupId:int}/members/{studentId:int}")]
+    [Authorize(Roles = "Teacher")]
     public async Task<IActionResult> AddMember(int groupId, int studentId)
     {
         var result = await _repo.AssignStudentToGroup(studentId, groupId);
@@ -205,6 +215,7 @@ public class GroupAPIController : ControllerBase
 
     // DELETE api/group/{groupId}/members/{studentId} removes a student from a group
     [HttpDelete("{groupId:int}/members/{studentId:int}")]
+    [Authorize(Roles = "Teacher")]
     public async Task<IActionResult> RemoveMember(int groupId, int studentId)
     {
         var group = await _repo.GetGroupById(groupId);
