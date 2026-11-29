@@ -73,7 +73,7 @@ export default function StudentHomePage() {
                                 <article className="session-card h-100 position-relative">
                                     <h3 className="h5 mt-3 mb-1">
                                         <Link to={`/groups/${group.id}`} className="stretched-link text-reset text-decoration-none">
-                                            {group.name}
+                                            {group.name || `Group ${group.id}`}
                                         </Link>
                                     </h3>
                                     <p className="session-code mt-3">{group.courseSessionName}</p>
