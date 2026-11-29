@@ -1,4 +1,5 @@
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Button } from 'react-bootstrap'
 import { Link, useParams } from 'react-router-dom'
 import * as GroupService from '../services/GroupService'
 import type { GroupDetails } from '../types/group'
@@ -6,16 +7,28 @@ import { LoadingSpinner } from '../components/LoadingSpinner'
 import { ErrorAlert } from '../components/ErrorAlert'
 import BackLink from '../components/BackLink'
 
-// Shows one group with its members.
-// TODO: remove member and add student (useMutation, Demo-React-7) when the GroupAPIController exists
+// Shows one group with its members. The teacher can remove a member from the group.
 export default function GroupDetailsPage() {
     const { id } = useParams<{ id: string }>()
     const groupId = Number(id)
+    const queryClient = useQueryClient()
 
     const { data: group, isLoading, error, refetch } = useQuery<GroupDetails, Error>({
         queryKey: ['groups', groupId],
         queryFn: () => GroupService.getGroup(groupId),
         enabled: !!id,
+    })
+
+    // Removes a student from the group, like RemoveMember in Subapp 1. There is no confirmation page,
+    // since the student is not deleted and can join again. useMutation and invalidateQueries as in Demo-React-8:
+    // the group is fetched again, so the member list and count are updated.
+    const removeMutation = useMutation({
+        mutationFn: (studentId: number) => GroupService.removeGroupMember(groupId, studentId),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['groups'] })
+            queryClient.invalidateQueries({ queryKey: ['sessions'] })
+            queryClient.invalidateQueries({ queryKey: ['students'] })
+        },
     })
 
     return (
@@ -59,6 +72,7 @@ export default function GroupDetailsPage() {
                         {/* Member cards */}
                         <div className="card p-4">
                             <h2 className="h5 mt-0 mb-2">Students</h2>
+                            {removeMutation.error && <ErrorAlert error={removeMutation.error} />}
                             {group.members.length === 0 ? (
                                 <p className="mb-0">No students have joined this group yet.</p>
                             ) : (
@@ -66,6 +80,12 @@ export default function GroupDetailsPage() {
                                     {group.members.map(member => (
                                         <li key={member.studentId} className="d-flex justify-content-between align-items-center py-2">
                                             {member.name}
+                                            <Button variant="outline-danger" size="sm"
+                                                onClick={() => removeMutation.mutate(member.studentId)}
+                                                disabled={removeMutation.isPending}
+                                                aria-label={`Remove ${member.name} from the group`} title="Remove from group">
+                                                <i className="bi bi-x-lg" aria-hidden="true"></i>
+                                            </Button>
                                         </li>
                                     ))}
                                 </ul>

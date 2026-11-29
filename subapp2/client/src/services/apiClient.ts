@@ -38,10 +38,15 @@ export async function apiFetch(
     headers.set(name, value)
   }
 
-  return fetch(`${apiBaseUrl}${path}`, {
-    ...options,
-    headers,
-  })
+    try {
+    return await fetch(`${apiBaseUrl}${path}`, {
+      ...options,
+      headers,
+    })
+  } catch {
+    // fetch only throws when the server cannot be reached (the API is not running or there is no network)
+    throw new ApiError('Could not reach the server. Check your connection and try again.', 0)
+  }
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

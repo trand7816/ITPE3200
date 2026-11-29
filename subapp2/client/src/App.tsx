@@ -13,6 +13,9 @@ import StudentListPage from './students/StudentListPage'
 import StudentDetailsPage from './students/StudentDetailsPage'
 import GroupDetailsPage from './groups/GroupDetailsPage'
 import GroupListPage from './groups/GroupListPage'
+import GroupDeletePage from './groups/GroupDeletePage'
+import SessionDeletePage from './sessions/SessionDeletePage'
+import StudentDeletePage from './students/StudentDeletePage'
 
 const queryClient = new QueryClient()
 
@@ -41,6 +44,9 @@ function App() {
                 <Route path="/sessions/:id" element={<SessionDetailsPage />} />
                 <Route path="/students" element={<StudentListPage />} />
                 <Route path="/students/:id" element={<StudentDetailsPage />} />
+                <Route path="/groups/:id/delete" element={<GroupDeletePage />} />
+                <Route path="/sessions/:id/delete" element={<SessionDeletePage />} />
+                <Route path="/students/:id/delete" element={<StudentDeletePage />} />
               </Route>
 
               {/* Student pages */}
