@@ -24,7 +24,7 @@ public class GroupAPIController : ControllerBase
         _logger = logger;
     }
 
-    //Mapping from models to DTOs
+    //Mapping from group models to DTOs
     private static GroupDto ToGroupDto(Group group) => new GroupDto
     {
         Id = group.Id,
@@ -50,6 +50,17 @@ public class GroupAPIController : ControllerBase
             Name = m.Student?.Name ?? "",
             JoinedAt = m.JoinedAt
         }).ToList()
+    };
+
+    //Mapping from course session model to DTO
+    private static SessionDetailsDto ToSessionDetailsDto(CourseSession session) => new SessionDetailsDto
+    {
+        Id = session.Id,
+        Name = session.Name,
+        JoinCode = session.JoinCode,
+        MaxGroups = session.MaxGroups,
+        RandomAssignment = session.RandomAssignment,
+        Groups = session.Groups.Select(ToGroupDetailsDto).ToList()
     };
 
     //GET api/group retrieves groups with optional search/filtering on sessionId and name
