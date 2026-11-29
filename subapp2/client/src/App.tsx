@@ -12,6 +12,7 @@ import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
 import StudentListPage from './students/StudentListPage'
 import StudentDetailsPage from './students/StudentDetailsPage'
+import StudentFormPage from './students/StudentFormPage'
 import GroupDetailsPage from './groups/GroupDetailsPage'
 import GroupListPage from './groups/GroupListPage'
 import GroupFormPage from './groups/GroupFormPage'
@@ -47,6 +48,8 @@ function App() {
                 <Route path="/sessions/:id/edit" element={<SessionFormPage />} />
                 <Route path="/students" element={<StudentListPage />} />
                 <Route path="/students/:id" element={<StudentDetailsPage />} />
+                <Route path="/students/new" element={<StudentFormPage />} />
+                <Route path="/students/:id/edit" element={<StudentFormPage />} />
               </Route>
 
               {/* Student pages */}
