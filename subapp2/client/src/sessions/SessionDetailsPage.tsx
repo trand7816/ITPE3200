@@ -39,7 +39,6 @@ export default function SessionDetailsPage() {
                                 <h1 className="h3 mb-1">{session.name}</h1>
                             </div>
                             <div className="d-flex gap-1 flex-shrink-0">
-                                {/* TODO: edit page (task 18) and delete (task 19) */}
                                 <Link to={`/sessions/${session.id}/edit`} className="btn btn-sm btn-outline-secondary"
                                     aria-label={`Edit ${session.name}`} title="Edit session">
                                     <i className="bi bi-pencil" aria-hidden="true"></i>

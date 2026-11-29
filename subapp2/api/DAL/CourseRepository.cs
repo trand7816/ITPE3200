@@ -46,7 +46,7 @@ public class CourseRepository : ICourseRepository
                     .ThenInclude(g => g.Members)
                         .ThenInclude(m => m.Student)
                 .FirstOrDefaultAsync(s => s.Id == id);
-                
+
         }
         catch (Exception e)
         {
@@ -59,7 +59,9 @@ public class CourseRepository : ICourseRepository
     {
         try
         {
-            return await _db.CourseSessions.FirstOrDefaultAsync(s => s.JoinCode == joinCode);
+            // the input is trimmed and changed to upper case
+            var code = joinCode.Trim().ToUpperInvariant();
+            return await _db.CourseSessions.FirstOrDefaultAsync(s => s.JoinCode == code);
         }
         catch (Exception e)
         {
@@ -248,8 +250,8 @@ public class CourseRepository : ICourseRepository
                     .ThenInclude(m => m.Group)
                         .ThenInclude(g => g!.CourseSession)
                 //Will also load the members of each group - for the homepage
-                .Include(s=> s.Groups)
-                    .ThenInclude(m=> m.Group)
+                .Include(s => s.Groups)
+                    .ThenInclude(m => m.Group)
                         .ThenInclude(g => g!.Members)
                 .FirstOrDefaultAsync(s => s.Id == id);
         }
@@ -261,9 +263,17 @@ public class CourseRepository : ICourseRepository
     }
 
     //Finds the student linked to an Identity user
-    public async Task <Student?> GetStudentByIdentityUserId(string identityUserId)
+    public async Task<Student?> GetStudentByIdentityUserId(string identityUserId)
     {
-        return await _db.Students.FirstOrDefaultAsync(s => s.IdentityUserId == identityUserId);
+        try
+        {
+            return await _db.Students.FirstOrDefaultAsync(s => s.IdentityUserId == identityUserId);
+        }
+        catch (Exception e)
+        {
+            _logger.LogError("[CourseRepository] GetStudentByIdentityUserId failed for IdentityUserId {IdentityUserId}, error message: {e}", identityUserId, e.Message);
+            return null;
+        }
     }
 
     public async Task<bool> AddStudent(Student student)
@@ -329,7 +339,7 @@ public class CourseRepository : ICourseRepository
         {
             //starts a transaction with the strongest isolation level to avoid multiple people making changes to the database at the same time (prevents concurrency anomalies)
             await using var transaction = await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
-            
+
             //Checks invalid states when attempting to assign a student to group
             //Uses Services/GroupJoinResult to give specific return values in each if statement
             bool studentExists = await _db.Students.AnyAsync(s => s.Id == studentId);
@@ -339,7 +349,7 @@ public class CourseRepository : ICourseRepository
             }
 
             var group = await _db.Groups.FirstOrDefaultAsync(g => g.Id == groupId);
-            if(group == null)
+            if (group == null)
             {
                 return GroupJoinResult.GroupNotFound;
             }
@@ -351,7 +361,7 @@ public class CourseRepository : ICourseRepository
             }
 
             int memberCount = await _db.GroupMembers.CountAsync(m => m.GroupId == groupId);
-            if(memberCount >= group.MaxSize)
+            if (memberCount >= group.MaxSize)
             {
                 return GroupJoinResult.GroupFull;
             }
@@ -386,7 +396,7 @@ public class CourseRepository : ICourseRepository
             //Groups in the session that still have room
             var openGroups = await _db.Groups
                 .Where(g => g.CourseSessionId == sessionId)
-                .Select(g => new {g.Id, MemberCount = g.Members.Count, g.MaxSize})
+                .Select(g => new { g.Id, MemberCount = g.Members.Count, g.MaxSize })
                 .Where(g => g.MemberCount < g.MaxSize)
                 .ToListAsync();
 
@@ -394,22 +404,22 @@ public class CourseRepository : ICourseRepository
             {
                 return (GroupJoinResult.SessionFull, null);
             }
-            
+
             //Pick at random from the groups with the fewest members
             int fewest = openGroups.Min(g => g.MemberCount);
             var leastFull = openGroups.Where(g => g.MemberCount == fewest).ToList();
             int groupId = leastFull[Random.Shared.Next(leastFull.Count)].Id;
 
             var result = await AssignStudentToGroup(studentId, groupId);
-            return (result, result == GroupJoinResult.Success ? groupId : null );
-        }   
+            return (result, result == GroupJoinResult.Success ? groupId : null);
+        }
         catch (Exception e)
         {
             _logger.LogError("[CourseRepository] Random assignment failed for studentId {StudentId:0000} in sessionId {SessionId:0000}, error message: {e}", studentId, sessionId, e.Message);
             return (GroupJoinResult.DatabaseError, null);
         }
     }
-    
+
 
     // Removes the row in the join table. The student and the group are not deleted.
     public async Task<bool> RemoveStudentFromGroup(int studentId, int groupId)

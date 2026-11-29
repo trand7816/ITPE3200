@@ -24,7 +24,6 @@ export default function StudentListPage() {
                         {students.length} {students.length === 1 ? 'student' : 'students'}
                     </span>
                 </div>
-                {/* TODO: form page from task 18 */}
                 <Link to="/students/new" className="btn btn-primary">Add student</Link>
             </header>
 
