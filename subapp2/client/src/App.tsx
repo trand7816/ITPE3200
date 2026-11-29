@@ -9,6 +9,7 @@ import SessionDetailsPage from './sessions/SessionDetailsPage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
 import StudentListPage from './students/StudentListPage'
+import StudentDetailsPage from './students/StudentDetailsPage'
 
 const queryClient = new QueryClient()
 
@@ -36,7 +37,7 @@ function App() {
               <Route path="/sessions" element={<SessionListPage />} />
               <Route path="/sessions/:id" element={<SessionDetailsPage />} />
               <Route path="/students" element={<StudentListPage />} />
-              <Route path="/students/:id" element={<Page title="Student details" />} />
+              <Route path="/students/:id" element={<StudentDetailsPage />} />
             </Route>
 
             {/* Student pages */}
