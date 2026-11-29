@@ -8,7 +8,7 @@ interface SessionTableProps { sessions : Session[]}
 export default function SessionTable({ sessions } : SessionTableProps) {
     return (
         <div className="table-card">
-            <Table hover responsive>
+            <Table responsive>
                 <thead>
                     <tr>
                         <th>Name</th>
