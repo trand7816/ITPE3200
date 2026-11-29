@@ -7,6 +7,7 @@ import { ProtectedRoute } from './components/ProtectedRoute'
 import { AuthProvider } from './contexts/AuthProvider.tsx'
 import SessionListPage from './sessions/SessionListPage'
 import SessionDetailsPage from './sessions/SessionDetailsPage'
+import SessionFormPage from './sessions/SessionFormPage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
 import StudentListPage from './students/StudentListPage'
@@ -42,6 +43,8 @@ function App() {
                 <Route path="/groups/:id/edit" element={<GroupFormPage/>} />
                 <Route path="/sessions" element={<SessionListPage />} />
                 <Route path="/sessions/:id" element={<SessionDetailsPage />} />
+                <Route path="/sessions/new" element={<SessionFormPage />} />
+                <Route path="/sessions/:id/edit" element={<SessionFormPage />} />
                 <Route path="/students" element={<StudentListPage />} />
                 <Route path="/students/:id" element={<StudentDetailsPage />} />
               </Route>
