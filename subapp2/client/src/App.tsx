@@ -13,6 +13,7 @@ import StudentListPage from './students/StudentListPage'
 import StudentDetailsPage from './students/StudentDetailsPage'
 import GroupDetailsPage from './groups/GroupDetailsPage'
 import GroupListPage from './groups/GroupListPage'
+import GroupFormPage from './groups/GroupFormPage'
 
 const queryClient = new QueryClient()
 
@@ -37,6 +38,8 @@ function App() {
               <Route element={<ProtectedRoute role="Teacher" />}>
                 <Route path="/groups" element={<GroupListPage />} />
                 <Route path="/groups/:id" element={<GroupDetailsPage />} />
+                <Route path="/groups/new" element={<GroupFormPage/>} />
+                <Route path="/groups/:id/edit" element={<GroupFormPage/>} />
                 <Route path="/sessions" element={<SessionListPage />} />
                 <Route path="/sessions/:id" element={<SessionDetailsPage />} />
                 <Route path="/students" element={<StudentListPage />} />
