@@ -1,4 +1,10 @@
 using System.Security.Claims;
+using itpe3200.DAL;
+using itpe3200.DTOs;
+using itpe3200.Models;
+using itpe3200.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace itpe3200.Controllers;
 
