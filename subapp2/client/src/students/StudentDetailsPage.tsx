@@ -8,7 +8,7 @@ import { ErrorAlert } from '../components/ErrorAlert'
 import { EmptyState } from '../components/EmptyState'
 import BackLink from '../components/BackLink'
 
-// Shows one students details and current groups.
+// Shows one student's details and current groups.
 export default function StudentDetailsPage() {
     const { id } = useParams<{ id: string }>()
     const studentId = Number(id)
@@ -33,13 +33,24 @@ export default function StudentDetailsPage() {
                                 <p className="eyebrow mb-1">Details</p>
                                 <h1 className="h3 mb-1">{student.name}</h1>
                             </div>
+                            <div className="d-flex gap-1 flex-shrink-0">
+                                {/* TODO: edit page (task 18) and delete (task 19) */}
+                                <Link to={`/students/${student.id}/edit`} className="btn btn-sm btn-outline-secondary"
+                                    aria-label={`Edit ${student.name}`} title="Edit student">
+                                    <i className="bi bi-pencil" aria-hidden="true"></i>
+                                </Link>
+                                <Link to={`/students/${student.id}/delete`} className="btn btn-sm btn-outline-danger"
+                                    aria-label={`Delete ${student.name}`} title="Delete student">
+                                    <i className="bi bi-trash3" aria-hidden="true"></i>
+                                </Link>
+                            </div>
                         </header>
 
                         {/* Student information as a definition list */}
                         <dl className="row g-0 mb-4 detail-list">
                             <dt className="col-5 col-sm-4 eyebrow">Member of</dt>
                             <dd className="col-7 col-sm-8">
-                                    {student.groups.length} {student.groups.length === 1 ? 'group' : 'groups'}
+                                {student.groups.length} {student.groups.length === 1 ? 'group' : 'groups'}
                             </dd>
                         </dl>
 
