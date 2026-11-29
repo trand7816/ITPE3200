@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Route, Routes } from 'react-router-dom'
+import { Container } from 'react-bootstrap'
 import { HomeRedirect } from './components/HomeRedirect'
 import { NavMenu } from './components/NavMenu'
 import { ProtectedRoute } from './components/ProtectedRoute'
@@ -26,30 +27,30 @@ function App() {
       <AuthProvider>
         <NavMenu />
 
-        <main>
+        <Container as="main">
           <Routes>
-            <Route path="/" element={<HomeRedirect />} />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
+              <Route path="/" element={<HomeRedirect />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
 
-            {/* Teacher pages */}
-            <Route element={<ProtectedRoute role="Teacher" />}>
-              <Route path="/groups" element={<GroupListPage />} />
-              <Route path="/groups/:id" element={<GroupDetailsPage />} />
-              <Route path="/sessions" element={<SessionListPage />} />
-              <Route path="/sessions/:id" element={<SessionDetailsPage />} />
-              <Route path="/students" element={<StudentListPage />} />
-              <Route path="/students/:id" element={<StudentDetailsPage />} />
-            </Route>
+              {/* Teacher pages */}
+              <Route element={<ProtectedRoute role="Teacher" />}>
+                <Route path="/groups" element={<GroupListPage />} />
+                <Route path="/groups/:id" element={<GroupDetailsPage />} />
+                <Route path="/sessions" element={<SessionListPage />} />
+                <Route path="/sessions/:id" element={<SessionDetailsPage />} />
+                <Route path="/students" element={<StudentListPage />} />
+                <Route path="/students/:id" element={<StudentDetailsPage />} />
+              </Route>
 
-            {/* Student pages */}
-            <Route element={<ProtectedRoute role="Student" />}>
-              <Route path="/join" element={<Page title="Join a session" />} />
-            </Route>
+              {/* Student pages */}
+              <Route element={<ProtectedRoute role="Student" />}>
+                <Route path="/join" element={<Page title="Join a session" />} />
+              </Route>
 
-            <Route path="*" element={<Page title="Page not found" />} />
-          </Routes>
-        </main>
+              <Route path="*" element={<Page title="Page not found" />} />
+            </Routes>
+        </Container>
       </AuthProvider>
     </QueryClientProvider>
   )
