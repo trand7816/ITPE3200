@@ -28,6 +28,8 @@ export default function SessionListPage() {
                         {sessions.length} {sessions.length === 1 ? 'session' : 'sessions'}
                     </span>
                 </div>
+            </header>
+            <div className="d-flex justify-content-end mb-3">
                 <ButtonGroup aria-label="Choose view">
                     <Button variant="outline-secondary" active={showTable}
                         onClick={() => setShowTable(true)} aria-label="Table view" title="Table view">
@@ -38,7 +40,7 @@ export default function SessionListPage() {
                         <i className="bi bi-grid" aria-hidden="true"></i>
                     </Button>
                 </ButtonGroup>
-            </header>
+            </div>
 
             {/* Conditional rendering (Demo-React-4): show loading, error, empty, table or grid */}
             {isLoading && <LoadingSpinner text="Loading sessions..." />}
