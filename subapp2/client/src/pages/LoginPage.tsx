@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Alert, Button, Container, Form, Spinner } from 'react-bootstrap'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 
 // Login form, based on LoginPage in Demo-React-10 (email instead of username)
@@ -11,10 +11,6 @@ export function LoginPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const { login } = useAuth()
   const navigate = useNavigate()
-  const location = useLocation()
-
-  // The page the user tried to open before being sent to login (set by ProtectedRoute)
-  const from = (location.state as { from?: string } | null)?.from
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -23,7 +19,8 @@ export function LoginPage() {
 
     try {
       await login({ email, password })
-      navigate(from ?? '/', { replace: true })
+      // HomeRedirect on "/" sends the user to the start page for their role
+      navigate('/', { replace: true })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login failed.')
     } finally {
