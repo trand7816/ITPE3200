@@ -9,7 +9,7 @@ export function AuthSection() {
 
   function handleLogout() {
     logout()
-    navigate('/login')
+    navigate('/')
   }
 
   return (

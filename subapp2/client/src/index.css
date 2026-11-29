@@ -414,3 +414,39 @@ p,
     letter-spacing: 0.3ch;
     color: var(--primary-accent);
 }
+
+/* ----- Welcome and student home: highlighted cards (from Subapp 1) ----- */
+.join-card {
+    background-color: var(--highlight-bg);
+    border-color: var(--highlight-bg);
+    color: var(--highlight-text);
+}
+
+.join-card h2,
+.join-card p {
+    color: var(--highlight-text);
+}
+
+.join-group-row {
+    background-color: var(--highlight-row-bg);
+    border-radius: 9px;
+    padding: 0.5rem 0.75rem;
+}
+
+/* ----- Welcome page: feature cards ----- */
+.feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-bottom: 0.75rem;
+    border-radius: 9px;
+    background-color: var(--accent-deep);
+    color: var(--primary-accent);
+}
+
+.feature-icon .bi {
+    font-size: 1.5rem;
+    line-height: 1;
+}

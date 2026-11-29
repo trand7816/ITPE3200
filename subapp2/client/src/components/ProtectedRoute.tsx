@@ -1,5 +1,5 @@
 import { Alert, Container } from 'react-bootstrap'
-import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import { Navigate, Outlet } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import type { UserRole } from '../types/user'
 
@@ -7,10 +7,9 @@ import type { UserRole } from '../types/user'
 // With the wrong role: a message instead of the page (the API also returns 403).
 export function ProtectedRoute({ role }: { role?: UserRole }) {
   const { user } = useAuth()
-  const location = useLocation()
 
   if (!user) {
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />
+    return <Navigate to="/" replace />
   }
 
   if (role && user.role !== role) {
