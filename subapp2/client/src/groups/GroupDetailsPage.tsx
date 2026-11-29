@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import * as GroupService from '../services/GroupService'
 import type { GroupDetails } from '../types/group'
 import { LoadingSpinner } from '../components/LoadingSpinner'
@@ -7,8 +7,7 @@ import { ErrorAlert } from '../components/ErrorAlert'
 import BackLink from '../components/BackLink'
 
 // Shows one group with its members.
-// TODO: remove member and add student (useMutation, Demo-React-7) when the GroupAPIController exists,
-// and Edit/Delete buttons when tasks 18 and 19 are done.
+// TODO: remove member and add student (useMutation, Demo-React-7) when the GroupAPIController exists
 export default function GroupDetailsPage() {
     const { id } = useParams<{ id: string }>()
     const groupId = Number(id)
@@ -32,6 +31,17 @@ export default function GroupDetailsPage() {
                             <div>
                                 <p className="eyebrow mb-1">Details</p>
                                 <h1 className="h3 mb-1">{group.name}</h1>
+                            </div>
+                            <div className="d-flex gap-1 flex-shrink-0">
+                                {/* TODO: edit page (task 18) and delete (task 19) */}
+                                <Link to={`/groups/${group.id}/edit`} className="btn btn-sm btn-outline-secondary"
+                                    aria-label={`Edit ${group.name}`} title="Edit group">
+                                    <i className="bi bi-pencil" aria-hidden="true"></i>
+                                </Link>
+                                <Link to={`/groups/${group.id}/delete`} className="btn btn-sm btn-outline-danger"
+                                    aria-label={`Delete ${group.name}`} title="Delete group">
+                                    <i className="bi bi-trash3" aria-hidden="true"></i>
+                                </Link>
                             </div>
                         </header>
 

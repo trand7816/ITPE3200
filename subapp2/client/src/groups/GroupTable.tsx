@@ -6,7 +6,7 @@ interface GroupTableProps { groups: Group[] }
 
 // Shows groups in a table
 // On small screens the session column is hidden and shown under the group name instead.
-// TODO: member dropdown when the API sends members in the list, and Edit/Delete (tasks 18 and 19).
+// TODO: member dropdown when the API sends members in the list.
 export default function GroupTable({ groups }: GroupTableProps) {
     return (
         <div className="table-card">
@@ -16,6 +16,7 @@ export default function GroupTable({ groups }: GroupTableProps) {
                         <th>Group name</th>
                         <th className="d-none d-sm-table-cell">Course session</th>
                         <th>Members</th>
+                        <th className="text-end">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -27,6 +28,19 @@ export default function GroupTable({ groups }: GroupTableProps) {
                             </td>
                             <td className="d-none d-sm-table-cell">{group.courseSessionName}</td>
                             <td><span className="stat-pill">{group.memberCount} / {group.maxSize}</span></td>
+                            <td className="col-fit">
+                                <div className="d-flex justify-content-end gap-1">
+                                    {/* TODO: edit page (task 18) and delete (task 19) */}
+                                    <Link to={`/groups/${group.id}/edit`} className="btn btn-sm btn-outline-secondary"
+                                        aria-label={`Edit ${group.name}`} title="Edit group">
+                                        <i className="bi bi-pencil" aria-hidden="true"></i>
+                                    </Link>
+                                    <Link to={`/groups/${group.id}/delete`} className="btn btn-sm btn-outline-danger"
+                                        aria-label={`Delete ${group.name}`} title="Delete group">
+                                        <i className="bi bi-trash3" aria-hidden="true"></i>
+                                    </Link>
+                                </div>
+                            </td>
                         </tr>
                     ))}
                 </tbody>
