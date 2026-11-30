@@ -1,4 +1,4 @@
-# Group Management Platform (ITPE3200 – Exam Project, Task 3)
+# Groupify – Group Management Platform (ITPE3200 – Exam Project, Task 3)
 
 Teachers create course sessions with groups, and students join them with a short join code.
 The repository contains two independent sub-applications built on the same data model:
@@ -30,9 +30,6 @@ From the repository root:
 
 ```bash
 cd itpe3200
-dotnet restore
-dotnet tool restore
-dotnet ef database update
 dotnet run
 ```
 
@@ -91,36 +88,48 @@ The API returns 401 without a valid token and 403 for the wrong role, and studen
 
 ### Start over with a fresh database
 
-Delete `groups.db` and start the app again. It is created and seeded on startup.
+On the first run, `groups.db` is created and seeded automatically. 
+To reset the test data later, stop the app, delete `groups.db` (and `groups.db-shm` / `groups.db-wal` if they exist), and start the app again.
 
-- Subapp 1: `itpe3200/groups.db` (or run `dotnet ef database update` and `dotnet run`)
+- Subapp 1: `itpe3200/groups.db`
 - Subapp 2: `subapp2/api/groups.db`
 
 ## Test data
 
-The same test data is seeded in both sub-applications.
+The same test data is seeded in both sub-applications. The sessions show different kinds of group activities: mandatory group work (the course sessions), lab exercises, voluntary study groups and introductory groups.
 
 Course sessions:
 
-| Session | Join code |
-|---|---|
-| ITPE3200 | `ABC123` |
-| DATA1700 | `XYZ789` |
-| DAPE1400 | `DEF456` |
+| Session | Join code | Group assignment |
+|---|---|---|
+| ITPE3200 | `ABC123` | Students choose |
+| DATA1700 | `XYZ789` | Students choose |
+| DAPE1400 | `DEF456` | Students choose |
+| Lab Exercises | `LAB321` | Random |
+| Exam Study Groups | `STU654` | Students choose |
+| Intro Week 2026 | `INT987` | Random |
 
 Groups and members:
 
 | Group | Session | Max size | Members |
 |---|---|---|---|
-| Gruppe1 | ITPE3200 | 4 | Elev1, Ola Nordmann |
+| Gruppe1 | ITPE3200 | 4 | Emma Olsen, Ola Nordmann |
 | Gruppe2 | ITPE3200 | 3 | Kari Nordmann, Per Hansen, Anne Larsen (full) |
 | Gruppe3 | ITPE3200 | 5 | Jonas Berg |
-| Gruppe4 | DATA1700 | 4 | Elev1, Kari Nordmann, Sofie Dahl |
+| Gruppe4 | DATA1700 | 4 | Emma Olsen, Kari Nordmann, Sofie Dahl |
 | Gruppe5 | DATA1700 | 4 | Ola Nordmann, Emil Strand |
 | Gruppe6 | DAPE1400 | 5 | Per Hansen, Ingrid Lie |
+| Lab group 1 | Lab Exercises | 4 | Ola Nordmann, Kari Nordmann, Sofie Dahl, Emil Strand (full) |
+| Lab group 2 | Lab Exercises | 4 | Anne Larsen, Jonas Berg |
+| Lab group 3 | Lab Exercises | 4 | – |
+| Study group 1 | Exam Study Groups | 4 | Lukas Moen, Ingrid Lie, Nora Bakke |
+| Study group 2 | Exam Study Groups | 4 | Per Hansen |
+| Buddy group 1 | Intro Week 2026 | 5 | Nora Bakke, Henrik Solberg, Maja Eriksen |
+| Buddy group 2 | Intro Week 2026 | 5 | Oskar Lund, Thea Haugen |
+| Buddy group 3 | Intro Week 2026 | 5 | Filip Nilsen |
 
-- Elev1, Ola, Kari and Per are in groups in two different sessions (many-to-many).
-- Lukas Moen is not in any group.
+- Several students are in groups in different sessions (many-to-many), for example Ola, Kari and Per.
+- To test joining, register a new student and use `INT987` (random assignment) or `STU654` (choose a group).
 
 ## Features
 
@@ -157,5 +166,6 @@ the MyShop MVC demos for Subapp 1, and Demo-React-1 to Demo-React-10 for Subapp 
   [color mode toggler](https://getbootstrap.com/docs/5.3/customize/color-modes/) in the Bootstrap 5.3 docs
   (CC BY 3.0, accessed 17 Nov 2026). Simplified to light/dark only, with light as default.
 - Progress bar in the join flow: Bootstrap 5.3 "Progress" component, https://getbootstrap.com/docs/5.3/components/progress/ (accessed 19 Nov 2026).
+- Logo (`groupify-logo.svg` in `itpe3200/wwwroot/` and `subapp2/client/public/`): generated with Claude (Anthropic).
 
 AI tools were used under human control during development. See Section 7 of the project documentation.

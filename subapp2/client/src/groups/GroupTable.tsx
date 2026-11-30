@@ -6,7 +6,6 @@ interface GroupTableProps { groups: Group[] }
 
 // Shows groups in a table
 // On small screens the session column is hidden and shown under the group name instead.
-// TODO: member dropdown when the API sends members in the list.
 export default function GroupTable({ groups }: GroupTableProps) {
     return (
         <div className="table-card">
