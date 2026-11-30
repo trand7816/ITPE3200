@@ -9,4 +9,6 @@ public class StudentDto
     [Required(ErrorMessage = "Student name is required")]
     [RegularExpression(@"[a-zA-ZæøåÆØÅ. \-]{2,50}", ErrorMessage = "The name must be letters between 2 and 50 characters")]
     public string Name { get; set; } = string.Empty;
+
+    public int GroupCount { get; set; }
 }

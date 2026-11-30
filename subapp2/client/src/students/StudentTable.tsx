@@ -5,7 +5,6 @@ import type { Student } from '../types/student'
 interface StudentTableProps { students: Student[] }
 
 // Shows students in a table, like in subapp1
-// TODO: add the Groups column when StudentDto gets a group count.
 export default function StudentTable({ students }: StudentTableProps) {
     return (
         <div className="table-card">
@@ -23,7 +22,7 @@ export default function StudentTable({ students }: StudentTableProps) {
                             <td>
                                 <Link to={`/students/${student.id}`}>{student.name}</Link>
                             </td>
-                            <td>Groups will be here</td>
+                            <td><span className="stat-pill">{student.groupCount}</span></td>
                             <td className="col-fit">
                                 <div className="d-flex justify-content-end gap-1">
                                     <Link to={`/students/${student.id}/edit`} className="btn btn-sm btn-outline-secondary"
