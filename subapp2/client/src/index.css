@@ -513,16 +513,22 @@ p,
     margin-bottom: 0.3rem;
 }
 
-.carousel .carousel-indicators [data-bs-target] {
+[data-bs-theme] .carousel .carousel-indicators [data-bs-target] {
     background-color: var(--primary-accent);
     height: 5px;
     border-radius: 7px / 12px;
 }
 
-/* Bootstrap's arrows are white: inverted to dark on the light purple background */
-.carousel-control-prev-icon,
-.carousel-control-next-icon {
+/* Bootstrap's arrows are white: inverted to dark on the light purple background in light mode */
+[data-bs-theme="light"] .carousel-control-prev-icon,
+[data-bs-theme="light"] .carousel-control-next-icon {
     filter: invert(1);
+}
+
+/* Keep the arrows white on the deep purple carousel in dark mode */
+[data-bs-theme="dark"] .carousel .carousel-control-prev-icon,
+[data-bs-theme="dark"] .carousel .carousel-control-next-icon {
+    filter: none;
 }
 
 .item-content .stat-pill {
@@ -558,4 +564,93 @@ p,
     letter-spacing: 0.3ch;
     color: var(--primary-accent);
     margin-bottom: 1rem;
+}
+
+/* ----- Join flow: join code input ----- */
+
+/* Join code input with a line under each character. Technique based on Ana Tudor,
+   "Input field with underline under each character", https://codepen.io/thebabydino/pen/mRrPwB (accessed 14 Nov 2026). */
+.join-code-input {
+    font-family: monospace;
+    font-size: 2rem;
+    letter-spacing: 1ch;
+    width: 100%;
+    padding: 0.75rem 0 0.75rem calc(50% - 5.5ch);
+    background: repeating-linear-gradient(90deg, var(--bs-secondary-color) 0 1ch, transparent 1ch 2ch);
+    background-size: 12ch 2px;
+    background-origin: content-box;
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    /* Shows the code in upper case like on the teacher's screen. The server also ignores case */
+    text-transform: uppercase;
+}
+
+.join-card .join-code-input {
+    background-color: transparent;
+    color: var(--highlight-text);
+    --bs-secondary-color: var(--input-fields);
+}
+
+.join-card .join-code-input:focus {
+    border-color: var(--primary-accent);
+}
+
+/* Join step 2: groups fill each column top to bottom (6 per column), then a new column starts */
+@media (min-width: 768px) {
+    .join-group-list {
+        display: grid;
+        grid-template-rows: repeat(6, auto);
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        gap: 0.5rem;
+    }
+}
+
+/* ----- Join flow: progress bar ----- */
+.progress {
+    --bs-progress-height: 6px;
+    --bs-progress-bg: var(--dividers);
+    --bs-progress-bar-bg: var(--primary-accent);
+}
+
+.join-step-active {
+    color: var(--primary-accent);
+    font-weight: 500;
+}
+
+/* ----- Join flow: full-page background ----- */
+.join-page {
+    background-color: var(--highlight-bg);
+    color: var(--highlight-text);
+}
+
+/* Darker red for validation text on the lavender background */
+[data-bs-theme="light"] .join-card {
+    --bs-danger-rgb: 176, 42, 55;
+}
+
+/* Darker accent for the active step label, for contrast on the lavender page */
+[data-bs-theme="light"] .join-page .join-step-active {
+    color: var(--bs-link-hover-color);
+}
+
+.join-page .join-card {
+    background-color: var(--highlight-row-bg);
+    border: 0;
+    text-align: center;
+}
+
+.join-page .join-card .join-group-row {
+    background-color: var(--card-bg);
+}
+
+.join-page .join-card .join-code-input {
+    background-color: var(--accent-deep);
+    margin-top: 1rem;
+}
+
+/* The underlines get the accent color while typing */
+.join-page .join-code-input:focus {
+    box-shadow: none;
+    --bs-secondary-color: var(--primary-accent);
 }
