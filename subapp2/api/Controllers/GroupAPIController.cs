@@ -79,7 +79,9 @@ public class GroupAPIController : ControllerBase
 
         if (!string.IsNullOrWhiteSpace(search))
         {
-            groups = groups.Where(g => g.Name?.Contains(search.Trim(), StringComparison.OrdinalIgnoreCase) == true);
+            groups = groups.Where(g =>
+                g.Name?.Contains(search.Trim(), StringComparison.OrdinalIgnoreCase) == true ||
+                g.CourseSession?.Name.Contains(search.Trim(), StringComparison.OrdinalIgnoreCase) == true);
         }
 
         if (sessionId.HasValue)

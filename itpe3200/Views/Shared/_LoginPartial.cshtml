@@ -1,11 +1,27 @@
 @using Microsoft.AspNetCore.Identity
 @inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+@inject itpe3200.DAL.ICourseRepository CourseRepository
 
 <ul class="navbar-nav">
 @if (SignInManager.IsSignedIn(User))
 {
+    var displayName = User.Identity?.Name;
+
+    // Get the registered name of the student
+    if (User.IsInRole("Student"))
+    {
+        var userId = UserManager.GetUserId(User);
+
+        if (userId != null)
+        {
+            var student = await CourseRepository.GetStudentByIdentityUserId(userId);
+            displayName = student?.Name ?? displayName;
+        }
+    }
+
     <li class="nav-item">
-        <span class="nav-link">Hello @User.Identity?.Name!</span>
+        <span class="nav-link">Hello @displayName!</span>
     </li>
     <li class="nav-item">
         <form class="form-inline" asp-controller="Account" asp-action="Logout" method="post">

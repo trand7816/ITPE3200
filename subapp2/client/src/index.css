@@ -471,6 +471,64 @@ p,
     }
 }
 
+/* ----- Teacher home page: carousel ----- */
+.carousel-inner {
+    border-radius: 15px;
+}
+
+/* Same highlight color as .join-card, so the highlighted cards look alike */
+.carousel-item {
+    background-color: var(--highlight-bg);
+}
+
+.item-content h2,
+.item-content p {
+    color: var(--highlight-text);
+}
+
+/* Same minimum height on every slide, so the carousel does not jump between slides of different length.
+   Flex column keeps the button at the bottom of each slide. */
+.item-content {
+    text-align: left;
+    padding: 2rem;
+    margin-left: 2rem;
+    min-height: 18rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.item-content .btn {
+    margin-top: auto;
+}
+
+@media (min-width: 768px) {
+    .item-content {
+        padding: 2rem 4rem;
+        min-height: 15rem;
+    }
+}
+
+.carousel-indicators {
+    margin-bottom: 0.3rem;
+}
+
+.carousel .carousel-indicators [data-bs-target] {
+    background-color: var(--primary-accent);
+    height: 5px;
+    border-radius: 7px / 12px;
+}
+
+/* Bootstrap's arrows are white: inverted to dark on the light purple background */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    filter: invert(1);
+}
+
+.item-content .stat-pill {
+    background-color: var(--highlight-row-bg);
+}
+
 /*Card for sessions and groups on the home pages*/
 .session-card {
     background: var(--card-bg);
@@ -485,6 +543,12 @@ p,
 .session-card:has(:focus-visible) {
     transform: translateY(-3px);
     border-color: var(--primary-accent);
+}
+
+/* Keeps the fullscreen button clickable on top of the card's stretched link */
+.session-fullscreen-btn {
+    position: relative;
+    z-index: 2;
 }
 
 /*Session name on the group card*/

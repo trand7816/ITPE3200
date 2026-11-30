@@ -13,7 +13,7 @@ export default function GroupGrid({ groups }: GroupGridProps) {
                 <Col key={group.id}>
                     <Card className="h-100">
                         <Card.Body>
-                            <h2 className="h5 mb-0 text-break">{group.name}</h2>
+                            <h2 className="h5 mb-0 text-break">{group.name || `Group ${group.id}`}</h2>
                             <p className="small mb-2">Course session: {group.courseSessionName}</p>
                             <div className="my-3">
                                 <span className="stat-pill">{group.memberCount} / {group.maxSize} members</span>

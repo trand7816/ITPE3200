@@ -6,6 +6,8 @@ import 'bootstrap-icons/font/bootstrap-icons.css'
 import './index.css'
 import App from './App.tsx'
 
+// Use the saved color mode before the page is drawn, light by default (like color-modes.js in Subapp 1)
+document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('theme') ?? 'light')
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
