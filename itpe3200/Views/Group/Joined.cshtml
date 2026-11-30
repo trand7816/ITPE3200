@@ -14,13 +14,13 @@
             <p class="eyebrow">You joined</p>
             <h1 class="display-6 fw-medium">@Model.Name</h1>
             <p class="mb-3">@Model.CourseSession?.Name · @Model.Members.Count / @Model.MaxSize members</p>
-            <ul class="list-unstyled d-flex flex-wrap justify-content-center gap-2 join-group-row mb-0">
+            <ul class="list-unstyled member-list mb-0">
                 @foreach (var member in Model.Members)
                 {
-                    <li class="stat-pill text-break">@member.Student?.Name</li>
+                    <li class="eyebrow text-break ">@member.Student?.Name</li>
                 }
             </ul>
-            <a asp-controller="Home" asp-action="Student" asp-fragment="my-groups" class="btn btn-primary mt-3">Go To Homepage</a>
+            <a asp-controller="Home" asp-action="Student" asp-fragment="my-groups" class="btn btn-primary w-100 py-3 fs-5 mt-3">Go To Homepage</a>
         </div>
         <partial name="_JoinProgress" model="3" />
     </div>
