@@ -11,5 +11,5 @@ export function HomeRedirect() {
     return <WelcomePage />
   }
 
-  return <Navigate to={user.role === 'Teacher' ? '/groups' : '/student'} replace />
+  return <Navigate to={user.role === 'Teacher' ? '/teacher' : '/student'} replace />
 }
