@@ -28,7 +28,7 @@
     </header>
 
     <form asp-action="@currentView" method="get" class="row g-2 mb-4">
-        <div class="col-md-5">
+        <div class="col-md">
             <label asp-for="Search" class="form-label">Search</label>
             <input asp-for="Search" class="form-control" placeholder="Group or course session name" />
         </div>
@@ -45,7 +45,7 @@
             </select>
         </div>
 
-        <div class="col-md-3 d-flex align-items-end gap-2">
+        <div class="col-md-auto d-flex align-items-end gap-2">
             <button type="submit" class="btn btn-primary">
                 Search
             </button>
