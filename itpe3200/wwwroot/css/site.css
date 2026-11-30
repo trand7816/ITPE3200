@@ -1,3 +1,19 @@
+/* Site-wide styles for Groupify (Sub-App 1). Subapp 2 uses a copy of this file (subapp2/client/src/index.css).
+
+/* ==================================
+        TABLE OF CONTENTS
+   1. Base
+   2. Theme colors
+      Light theme
+      Dark theme
+   3. General styling
+   4. Buttons
+   5. Forms
+   6. Custom components
+      Pills, greeting, carousel, session cards,
+      join code modal, join flow, feature icons
+   ================================== */
+   
 /* ==================================
         1. BASE
 =================================== */
@@ -461,15 +477,26 @@ p,
     filter: none;
 }
 
+/* Same minimum height on every slide, so the carousel does not jump between slides of different length.
+   Flex column keeps the button at the bottom of each slide. */
 .item-content {
     text-align: left;
     padding: 2rem;
     margin-left: 2rem;
+    min-height: 18rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.item-content .btn {
+    margin-top: auto;
 }
 
 @media (min-width: 768px) {
     .item-content {
         padding: 2rem 4rem;
+        min-height: 15rem;
     }
 }
 
