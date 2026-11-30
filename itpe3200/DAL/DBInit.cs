@@ -16,9 +16,9 @@ public static class DbInit
         // only add test data when the database is empty
         if (!db.CourseSessions.Any())
         {
-            var itpe = new CourseSession { Name = "ITPE3200", JoinCode = "ABC123" };
-            var data = new CourseSession { Name = "DATA1700", JoinCode = "XYZ789" };
-            var dape = new CourseSession { Name = "DAPE1400", JoinCode = "DEF456" };
+            var itpe = new CourseSession { Name = "ITPE3200", JoinCode = "ABC123", MaxGroups = 3 };
+            var data = new CourseSession { Name = "DATA1700", JoinCode = "XYZ789", MaxGroups = 2 };
+            var dape = new CourseSession { Name = "DAPE1400", JoinCode = "DEF456", MaxGroups = 1 };
             db.CourseSessions.AddRange(itpe, data, dape);
             db.SaveChanges();
 
@@ -74,8 +74,8 @@ public static class DbInit
             // Extra sessions for other kinds of group activities (lab exercises, voluntary study groups
             // and introductory groups), so the same process is shown for more than assignments.
             // Two of them use random assignment.
-            var lab = new CourseSession { Name = "ITPE3200 Lab exercises", JoinCode = "LAB321", MaxGroups = 3, RandomAssignment = true };
-            var study = new CourseSession { Name = "DATA1700 Exam study groups", JoinCode = "STU654", MaxGroups = 2, RandomAssignment = false };
+            var lab = new CourseSession { Name = "Lab Exercises", JoinCode = "LAB321", MaxGroups = 3, RandomAssignment = true };
+            var study = new CourseSession { Name = "Exam Study Groups", JoinCode = "STU654", MaxGroups = 2, RandomAssignment = false };
             var intro = new CourseSession { Name = "Intro Week 2026", JoinCode = "INT987", MaxGroups = 3, RandomAssignment = true };
             db.CourseSessions.AddRange(lab, study, intro);
             db.SaveChanges();
@@ -101,10 +101,10 @@ public static class DbInit
             db.Students.AddRange(nora, henrik, maja, oskar, thea, filip);
             db.SaveChanges();
 
-            // Lab group 1 is full, Lab group 3 is still empty.
+            // A student is in at most one group per session. Lab group 1 is full, Lab group 3 is still empty.
             var activityMembers = new List<GroupMember>
-             {
-                  // ITPE3200 Lab exercises
+            {
+                // Lab exercises
                 new GroupMember { StudentId = ola.Id, GroupId = lab1.Id },
                 new GroupMember { StudentId = kari.Id, GroupId = lab1.Id },
                 new GroupMember { StudentId = sofie.Id, GroupId = lab1.Id },
@@ -112,7 +112,7 @@ public static class DbInit
                 new GroupMember { StudentId = anne.Id, GroupId = lab2.Id },
                 new GroupMember { StudentId = jonas.Id, GroupId = lab2.Id },
 
-                 // DATA1700 Exam study groups
+                // Exam study groups
                 new GroupMember { StudentId = lukas.Id, GroupId = study1.Id },
                 new GroupMember { StudentId = ingrid.Id, GroupId = study1.Id },
                 new GroupMember { StudentId = nora.Id, GroupId = study1.Id },
