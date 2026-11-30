@@ -60,8 +60,9 @@ export default function SessionForm({ session, onSuccess }: SessionFormProps) {
     }
     
     return (
-        <form onSubmit={handleSubmit}>
-            <h2>{isEditing ? 'Update session' : 'Create session'}</h2>
+         <form onSubmit={handleSubmit} className="card p-4">
+            <p className="eyebrow mb-1">Course sessions</p>
+            <h1 className="h3 mb-3">{isEditing ? 'Update session' : 'Create session'}</h1>
 
             {error && <div className="alert alert-danger">{error}</div>}
 
@@ -134,7 +135,7 @@ export default function SessionForm({ session, onSuccess }: SessionFormProps) {
 
             <button
                 type="submit"
-                className="btn btn-primary"
+                className="btn btn-primary w-100 py-2 mt-2"
                 disabled={isSubmitting}
             >
                 {isEditing ? 'Update session' : 'Create session'}

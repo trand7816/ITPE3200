@@ -31,7 +31,7 @@ export default function SessionFormPage() {
 
     return (
         <div className="row justify-content-center py-4">
-            <div className="col-lg-8 col-xl-6">
+            <div className="col-md-8 col-lg-6">
                 <BackLink />
 
                 {sessionQuery.isLoading && (

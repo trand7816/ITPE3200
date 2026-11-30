@@ -157,13 +157,13 @@ export default function JoinPage() {
                         <h1 className="display-6 fw-medium">{assignedGroup.name || `Group ${assignedGroup.id}`}</h1>
                         <p className="mb-3">{assignedGroup.courseSessionName} · {assignedGroup.memberCount} / {assignedGroup.maxSize} members</p>
                         {assignedGroup.members.length > 0 && (
-                            <ul className="list-unstyled d-flex flex-wrap justify-content-center gap-2 join-group-row mb-0">
+                            <ul className="list-unstyled mb-0">
                                 {assignedGroup.members.map(member => (
-                                    <li key={member.studentId} className="stat-pill text-break">{member.name}</li>
+                                    <li key={member.studentId} className="eyebrow text-break">{member.name}</li>
                                 ))}
                             </ul>
                         )}
-                        <Link to="/student" className="btn btn-primary mt-3">Go to home page</Link>
+                        <Link to="/student" className="btn btn-primary w-100 py-3 fs-5 mt-3">Go to home page</Link>
                     </div>
                     <JoinProgress step={3} />
                 </div>

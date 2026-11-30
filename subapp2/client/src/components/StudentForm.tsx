@@ -50,8 +50,9 @@ export default function StudentForm({ student, onSuccess }: StudentFormProps) {
         }
     }
     return (
-        <form onSubmit={handleSubmit}>
-            <h2>{isEditing ? 'Update student' : 'Create student'}</h2>
+        <form onSubmit={handleSubmit} className="card p-4">
+            <p className="eyebrow mb-1">Students</p>
+            <h1 className="h3 mb-3">{isEditing ? 'Update student' : 'Create student'}</h1>
 
             {error && <div className="alert alert-danger">{error}</div>}
 
@@ -77,7 +78,7 @@ export default function StudentForm({ student, onSuccess }: StudentFormProps) {
 
             <button
                 type="submit"
-                className="btn btn-primary"
+                className="btn btn-primary w-100 py-2 mt-2"
                 disabled={isSubmitting}
             >
                 {isEditing ? 'Update student' : 'Create student'}
