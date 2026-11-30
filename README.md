@@ -12,11 +12,11 @@ The repository contains two independent sub-applications built on the same data 
 
 ## Group members
 
-- Miriam Ariya-Jitchatree Wang (mijit7782)
-- Johannes Jonssønn Skramstad (joskr6803)
-- Kaya Rabino Baksaas (kabak8529)
-- Truls Andreassen (trand7816)
-- Martin Ngo (mango7778)
+- mijit7782
+- joskr6803
+- kabak8529
+- trand7816
+- mango7778
 
 ## Requirements
 
