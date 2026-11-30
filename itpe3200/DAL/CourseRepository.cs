@@ -263,9 +263,17 @@ public class CourseRepository : ICourseRepository
     }
 
     //Finds the student linked to an Identity user
-    public async Task <Student?> GetStudentByIdentityUserId(string identityUserId)
+    public async Task<Student?> GetStudentByIdentityUserId(string identityUserId)
     {
-        return await _db.Students.FirstOrDefaultAsync(s => s.IdentityUserId == identityUserId);
+        try
+        {
+            return await _db.Students.FirstOrDefaultAsync(s => s.IdentityUserId == identityUserId);
+        }
+        catch (Exception e)
+        {
+            _logger.LogError("[CourseRepository] GetStudentByIdentityUserId failed for IdentityUserId {IdentityUserId}, error message: {e}", identityUserId, e.Message);
+            return null;
+        }
     }
 
     public async Task<bool> AddStudent(Student student)
