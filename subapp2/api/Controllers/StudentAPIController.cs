@@ -37,7 +37,7 @@ public class StudentAPIController : ControllerBase
             return StatusCode(500, "Could not load the students.");
         }
 
-        return Ok(students.Select(s => new StudentDto { Id = s.Id, Name = s.Name }));
+        return Ok(students.Select(ToStudentDto));
     }
 
     // GET api/student/5 – one student with all groups the student is in
@@ -56,6 +56,7 @@ public class StudentAPIController : ControllerBase
         {
             Id = student.Id,
             Name = student.Name,
+            GroupCount = student.Groups.Count,
             Groups = ToGroupDtos(student)
         });
     }
@@ -104,7 +105,7 @@ public class StudentAPIController : ControllerBase
         }
 
         _logger.LogInformation("[StudentAPIController] Student {StudentName} created", student.Name);
-        return CreatedAtAction(nameof(GetById), new { id = student.Id }, new StudentDto { Id = student.Id, Name = student.Name });
+        return CreatedAtAction(nameof(GetById), new { id = student.Id }, ToStudentDto(student));
     }
 
     // PUT api/student/5 – changes the students name
@@ -128,7 +129,7 @@ public class StudentAPIController : ControllerBase
         }
 
         _logger.LogInformation("[StudentAPIController] Student {StudentId:0000} updated", id);
-        return Ok(new StudentDto { Id = student.Id, Name = student.Name });
+        return Ok(ToStudentDto(student));
     }
 
     // DELETE api/student/5 – the students group memberships are deleted with the student (cascade)
@@ -151,6 +152,14 @@ public class StudentAPIController : ControllerBase
         _logger.LogInformation("[StudentAPIController] Student {StudentId:0000} deleted", id);
         return NoContent();
     }
+
+    // GetAllStudents and GetStudentById load the memberships
+    private static StudentDto ToStudentDto(Student student) => new StudentDto
+    {
+        Id = student.Id,
+        Name = student.Name,
+        GroupCount = student.Groups.Count
+    };
 
     // The groups the student is in, with the session name (GetStudentById loads both)
     private static List<GroupDto> ToGroupDtos(Student student) => student.Groups
