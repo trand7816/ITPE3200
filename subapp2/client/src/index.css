@@ -1,14 +1,17 @@
-/* Shared styles, adapted from Subapp 1 (itpe3200/wwwroot/css/site.css) */
+/* Site-wide styles for Groupify (Sub-App 2), adapted from Subapp 1 (itpe3200/wwwroot/css/site.css) */
 
 /* ==================================
         TABLE OF CONTENTS
    1. Base
    2. Theme colors
-      2.1 Light theme
-      2.2 Dark theme
+      Light theme
+      Dark theme
    3. General styling
    4. Buttons
    5. Forms
+   6. Custom components
+      Pills, join code modal, highlighted cards, feature icons,
+      greeting, carousel, session cards, join flow
    ================================== */
 
 /* ==================================
