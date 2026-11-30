@@ -6,6 +6,8 @@ import { getSessions } from '../services/sessionService'
 import { getGroups } from '../services/GroupService'
 import { useAuth } from '../contexts/AuthContext'
 import { getGreeting } from './getGreeting'
+import { LoadingSpinner } from '../components/LoadingSpinner'
+import { ErrorAlert } from '../components/ErrorAlert'
 import JoinCodeModal from '../components/JoinCodeModal'
 import type { Session } from '../types/session'
 import SessionCard from './SessionCard'
@@ -21,8 +23,25 @@ export default function TeacherHomePage() {
     // The part of the email before @, like TeacherName in HomeController (Subapp 1)
     const name = user?.email.split('@')[0]
 
-    const { data: sessions } = useQuery({ queryKey: ['sessions'], queryFn: getSessions })
-    const { data: groups } = useQuery({ queryKey: ['groups'], queryFn: () => getGroups() })
+    const {
+        data: sessions,
+        isLoading: sessionsLoading,
+        error: sessionsError,
+        refetch: refetchSessions,
+    } = useQuery({ queryKey: ['sessions'], queryFn: getSessions })
+    const {
+        data: groups,
+        isLoading: groupsLoading,
+        error: groupsError,
+        refetch: refetchGroups,
+    } = useQuery({ queryKey: ['groups'], queryFn: () => getGroups() })
+
+    const isLoading = sessionsLoading || groupsLoading
+    const error = sessionsError || groupsError
+    const handleRetry = () => {
+        if (sessionsError) refetchSessions()
+        if (groupsError) refetchGroups()
+    }
 
     // The session whose join code is shown in full screen (null = modal closed)
     const [codeSession, setCodeSession] = useState<Session | null>(null)
@@ -77,14 +96,17 @@ export default function TeacherHomePage() {
             <section id="sessions" className="session-overview mt-3">
                 <h2 className="mb-4">Your sessions</h2>
 
-                {sessions && sessions.length === 0 && (
+                {isLoading && <LoadingSpinner text="Loading your sessions..." />}
+                {error && <ErrorAlert error={error} onRetry={handleRetry} />}
+
+                {!isLoading && !error && sessions && sessions.length === 0 && (
                     <div className="session-card text-center">
                         <p className="mb-3">You have no sessions yet.</p>
                         <Link to="/sessions/new" className="btn btn-primary">Create your first session</Link>
                     </div>
                 )}
 
-                {sessions && sessions.length > 0 && (
+                {!error && sessions && sessions.length > 0 && (
                     <Row xs={1} sm={2} lg={3} className="g-3">
                         {sessions.map(session => {
                             // Number of groups in this session, counted from the group list
