@@ -5,15 +5,9 @@ import { LoadingSpinner } from '../components/LoadingSpinner'
 import { ErrorAlert } from '../components/ErrorAlert'
 import { EmptyState } from '../components/EmptyState'
 import { Row, Col } from 'react-bootstrap'
+import { getGreeting } from './getGreeting'
 
-// Greeting based on the time of day
-function getGreeting(hour: number) {
-    if (hour < 12) return 'Good morning'
-    if (hour < 18) return 'Good afternoon'
-    return 'Good evening'
-}
-
-// Student home page
+// Student home page, translated from Views/Home/Student.cshtml in Subapp 1
 export default function StudentHomePage() {
     const now = new Date()
     // Gives the date in weekday/date/month format

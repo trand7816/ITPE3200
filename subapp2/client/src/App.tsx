@@ -23,6 +23,7 @@ import StudentHomePage from './home/StudentHomePage'
 import GroupFormPage from './groups/GroupFormPage'
 import JoinPage from './join/JoinPage'
 import GroupLeavePage from './groups/GroupLeavePage'
+import TeacherHomePage from './home/TeacherHomePage.tsx'
 
 const queryClient = new QueryClient()
 
@@ -40,6 +41,8 @@ function App() {
 
             {/* Teacher pages */}
             <Route element={<ProtectedRoute role="Teacher" />}>
+              <Route path="/teacher" element={<TeacherHomePage />} />
+
               <Route path="/groups" element={<GroupListPage />} />
               <Route path="/groups/new" element={<GroupFormPage />} />
               <Route path="/groups/:id/edit" element={<GroupFormPage />} />
