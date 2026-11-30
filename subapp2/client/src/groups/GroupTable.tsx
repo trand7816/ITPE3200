@@ -23,7 +23,7 @@ export default function GroupTable({ groups }: GroupTableProps) {
                     {groups.map(group => (
                         <tr key={group.id}>
                             <td>
-                                <Link to={`/groups/${group.id}`}>{group.name}</Link>
+                                <Link to={`/groups/${group.id}`}>{group.name || `Group ${group.id}`}</Link>
                                 <div className="small text-muted d-sm-none">{group.courseSessionName}</div>
                             </td>
                             <td className="d-none d-sm-table-cell">{group.courseSessionName}</td>
