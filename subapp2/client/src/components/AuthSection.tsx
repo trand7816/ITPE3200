@@ -17,7 +17,7 @@ export function AuthSection() {
       {user ? (
         <>
           <Navbar.Text className="me-3">
-            {user.email} ({user.role ?? 'no role'})
+            {user.name} ({user.role ?? 'no role'})
           </Navbar.Text>
           <Button variant="outline-secondary" size="sm" onClick={handleLogout}>
             Log out

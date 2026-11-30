@@ -25,7 +25,7 @@ export function userFromToken(token: string): User | null {
       return null
     }
 
-    return { id: payload[ID_CLAIM], email: payload.email, role: toRole(payload[ROLE_CLAIM]) }
+    return { id: payload[ID_CLAIM], email: payload.email, name: payload.name ?? payload.email, role: toRole(payload[ROLE_CLAIM]) }
   } catch {
     return null
   }

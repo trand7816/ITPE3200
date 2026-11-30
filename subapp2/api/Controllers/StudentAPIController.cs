@@ -4,6 +4,8 @@ using itpe3200.DTOs;
 using itpe3200.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace itpe3200.Controllers;
 
@@ -18,11 +20,16 @@ public class StudentAPIController : ControllerBase
 {
     private readonly ICourseRepository _repo;
     private readonly ILogger<StudentAPIController> _logger;
+    private readonly UserManager<IdentityUser> _userManager;
+    private readonly AppDbContext _db;
 
-    public StudentAPIController(ICourseRepository repo, ILogger<StudentAPIController> logger)
+
+    public StudentAPIController(ICourseRepository repo, ILogger<StudentAPIController> logger, UserManager<IdentityUser> userManager, AppDbContext db)
     {
         _repo = repo;
         _logger = logger;
+        _userManager = userManager;
+        _db = db;
     }
 
     // GET api/student – all students
@@ -132,22 +139,43 @@ public class StudentAPIController : ControllerBase
         return Ok(ToStudentDto(student));
     }
 
-    // DELETE api/student/5 – the students group memberships are deleted with the student (cascade)
+    // DELETE api/student/5 – the student's group memberships and their linked user account are deleted with the student (cascade)
     [Authorize(Roles = "Teacher")]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
-        if (await _repo.GetStudentById(id) == null)
+        var student = await _repo.GetStudentById(id);
+        if (student == null)
         {
             _logger.LogWarning("[StudentAPIController] Student not found when deleting StudentId {StudentId:0000}", id);
             return NotFound("Student not found.");
         }
+
+        //Ensures both the student and user account are deleted together in one transaction
+        await using var transaction = await _db.Database.BeginTransactionAsync();
 
         if (!await _repo.DeleteStudent(id))
         {
             _logger.LogError("[StudentAPIController] Student deletion failed for StudentId {StudentId:0000}", id);
             return StatusCode(500, "Could not delete the student.");
         }
+        // Delete the linked Identity account if one exists
+        if (student.IdentityUserId != null)
+        {
+            var user = await _userManager.FindByIdAsync(student.IdentityUserId);
+
+            if (user != null)
+            {
+                var result = await _userManager.DeleteAsync(user);
+
+                if (!result.Succeeded)
+                {
+                    _logger.LogError("[StudentAPIController] User account deletion failed for StudentId {StudentId:0000}", id);
+                    return StatusCode(500, "Could not delete the user account.");
+                }
+            }
+        }
+        await transaction.CommitAsync();
 
         _logger.LogInformation("[StudentAPIController] Student {StudentId:0000} deleted", id);
         return NoContent();

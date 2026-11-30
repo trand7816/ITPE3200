@@ -5,6 +5,7 @@ export type UserRole = 'Teacher' | 'Student'
 export interface TokenPayload {
   sub: string
   email: string
+  name?: string
   exp: number
   'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier': string
   // one role gives a string, several roles give an array
@@ -15,5 +16,6 @@ export interface TokenPayload {
 export interface User {
   id: string
   email: string
+  name: string
   role: UserRole | null
 }
