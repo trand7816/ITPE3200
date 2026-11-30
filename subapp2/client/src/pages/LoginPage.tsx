@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react'
-import { Alert, Button, Container, Form, Spinner } from 'react-bootstrap'
+import { useState, type SubmitEvent } from 'react'
+import { Alert, Button, Form, Spinner } from 'react-bootstrap'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 
@@ -12,7 +12,7 @@ export function LoginPage() {
   const { login } = useAuth()
   const navigate = useNavigate()
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
     setError(null)
     setIsSubmitting(true)
@@ -29,45 +29,61 @@ export function LoginPage() {
   }
 
   return (
-    <Container className="mt-5" style={{ maxWidth: '500px' }}>
-      <h1 className="h3 mb-3">Log in</h1>
-      {error && <Alert variant="danger">{error}</Alert>}
+    <div className="row justify-content-center mt-4">
+      <div className="col-md-8 col-lg-6">
+        {/* Same card layout as Account/Login.cshtml in Subapp 1 */}
+        <div className="card p-4">
+          <p className="eyebrow mb-1">Account</p>
+          <h1 className="h3 mb-3">Log in</h1>
+          {error && <Alert variant="danger">{error}</Alert>}
 
-      <Form onSubmit={handleSubmit}>
-        <Form.Group className="mb-3" controlId="loginEmail">
-          <Form.Label>Email</Form.Label>
-          <Form.Control
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            disabled={isSubmitting}
-            required
-          />
-        </Form.Group>
+          <Form onSubmit={handleSubmit}>
+            {/* Floating labels sit inside the field. They need a placeholder to work. */}
+            <Form.Floating className="mb-3">
+              <Form.Control
+                id="loginEmail"
+                type="email"
+                placeholder="name@oslomet.no"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={isSubmitting}
+                required
+              />
+              <label htmlFor="loginEmail">Email</label>
+            </Form.Floating>
 
-        <Form.Group className="mb-3" controlId="loginPassword">
-          <Form.Label>Password</Form.Label>
-          <Form.Control
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            disabled={isSubmitting}
-            required
-          />
-        </Form.Group>
+            <Form.Floating className="mb-3">
+              <Form.Control
+                id="loginPassword"
+                type="password"
+                placeholder="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={isSubmitting}
+                required
+              />
+              <label htmlFor="loginPassword">Password</label>
+            </Form.Floating>
 
-        <Button variant="primary" type="submit" disabled={isSubmitting}>
-          {isSubmitting ? (
-            <>
-              <Spinner animation="border" size="sm" className="me-2" />
-              Logging in...
-            </>
-          ) : (
-            'Log in'
-          )}
-        </Button>
-        <Link to="/register" className="ms-3">Create an account</Link>
-      </Form>
-    </Container>
+            <Button variant="primary" type="submit" className="w-100 py-3 fs-5" disabled={isSubmitting}>
+              {isSubmitting ? (
+                <>
+                  <Spinner animation="border" size="sm" className="me-2" />
+                  Logging in...
+                </>
+              ) : (
+                'Log in'
+              )}
+            </Button>
+          </Form>
+
+          <p className="mt-3 mb-0 text-center">
+            <Link to="/register" className="btn">Don't have an account? Sign up now</Link>
+          </p>
+        </div>
+      </div>
+    </div>
   )
 }
