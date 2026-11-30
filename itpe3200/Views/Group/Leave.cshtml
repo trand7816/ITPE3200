@@ -16,15 +16,15 @@
 
                 <div class="alert alert-warning">
                     You will lose your place in group @Model.Name (@Model.CourseSession?.Name).
-                        You can join the session again with the join code.
-                    </div>
-
-                    <form asp-action="LeaveConfirmed" method="post" class="d-flex gap-2">
-                        <input type="hidden" name="groupId" value="@Model.Id" />
-                        <button type="submit" class="btn btn-danger">Leave Group</button>
-                        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Cancel</a>
-                    </form>
+                    You can join the session again with the join code.
                 </div>
+
+                <form asp-action="LeaveConfirmed" method="post" class="d-flex gap-2">
+                    <input type="hidden" name="groupId" value="@Model.Id" />
+                    <button type="submit" class="btn btn-danger">Leave Group</button>
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Cancel</a>
+                </form>
             </div>
         </div>
     </div>
+</div>

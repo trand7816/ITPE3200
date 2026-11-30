@@ -34,13 +34,13 @@ public class GroupController : Controller
     {
         var model = new GroupCreateViewModel();
 
-        //henter kursøktene fra databasen og legger det til i listen 'CourseSessions' i viewmodellen 'GroupCreateViewModel'.
+        //Fetches the course sessions from the database and adds them to the 'CourseSessions' list in the 'GroupCreateViewModel' view model.
         if (!await LoadCourseSessions(model))
         {
             return Problem("Could not load course sessions.");
         }
 
-        //sender objektet til Create.cshtml slik at groupsessions kan vises i en dropdown-meny
+        //Sends the object to Create.cshtml so the course sessions can be shown in a dropdown menu
         return View(model);
     }
 
@@ -48,10 +48,10 @@ public class GroupController : Controller
     [Authorize(Roles = "Teacher")]
     public async Task<IActionResult> Create(GroupCreateViewModel model)
     {
-        //Validerer at input fra skjemaet samsvarer med viewmodellen
+        //Validates that the input from the form matches the view model
         if (ModelState.IsValid)
         {
-            //Validering basert på om course session ID finnes i databasen
+            //Validation based on whether the course session ID exists in the database
             var courseSession = await _repo.GetSessionById(model.CourseSessionId ?? 0);
             if (courseSession == null)
             {
@@ -59,7 +59,7 @@ public class GroupController : Controller
             }
             else
             {
-                //lagrer ny gruppe i databasen
+                //Saves the new group in the database
                 var group = new Group
                 {
                     Name = model.Name,
@@ -70,7 +70,7 @@ public class GroupController : Controller
 
                 bool ok = await _repo.CreateGroup(group);
 
-                //Hvis elev oppretter gruppe uten navn registreres gruppen som gruppe + id i databasen
+                //If a student creates a group without a name, the group is stored in the database as "Group" + id
                 if (ok && string.IsNullOrWhiteSpace(group.Name))
                 {
                     group.Name = $"Group {group.Id}";
@@ -91,7 +91,7 @@ public class GroupController : Controller
         }
         _logger.LogWarning("[GroupController] Group creation failed {@model}", model);
 
-        //Henter course session-data til dropdown-menyen på nytt hvis forrige innsending feilet
+        //Fetches the course session data for the dropdown menu again if the previous submission failed
         if (!await LoadCourseSessions(model))
         {
             return Problem("Could not load course sessions.");
@@ -201,7 +201,7 @@ public class GroupController : Controller
     {
         if (ModelState.IsValid)
         {
-            //Sjekker om input-koden er lik JoinCode i databasen, returnerer null dersom den ikke finnes i db
+            //Checks whether the entered code equals a JoinCode in the database, returns null if it does not exist in the db
             var courseSession = await _repo.GetSessionByJoinCode(model.JoinCode);
             if (courseSession == null)
             {

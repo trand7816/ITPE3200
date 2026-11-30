@@ -1,4 +1,3 @@
-@using Microsoft.EntityFrameworkCore.Infrastructure
 @model itpe3200.ViewModels.StudentHomeViewModel
 
 
@@ -6,14 +5,14 @@
     ViewData["Title"] = "Student Dashboard";
 }
 
-<main class="main">
+<div class="main">
     <section class="row g-3">
         <header class="greeting col-lg-5">
             <div class="greeting-text">
                 <span id="date" class="p d-inline-block mb-1">@DateTime.Now.ToString("dddd d MMMM", System.Globalization.CultureInfo.GetCultureInfo("en-US"))</span> <br />
                 <h1 class="mb-3"> @Model.Greeting, @Model.StudentName!</h1>
            
-                <div id="update d-flex gap-2">
+                <div class="d-flex gap-2">
                     <span class="p stat-pill d-inline-block mb-4"> @Model.Groups.Count @(Model.Groups.Count == 1 ?
                                                               "group" : "groups")</span>
                     </div>
@@ -39,4 +38,4 @@
     </section>
 
     <partial name="_MyGroups" model="Model.Groups" />
-</main>
+</div>
